@@ -23,10 +23,13 @@ export default function DevVariablesPage() {
             <h3 className="font-bold text-white text-base text-blue-400">URL Template Placeholders</h3>
             <ul className="space-y-2 text-xs sm:text-sm text-slate-300">
               <li>
-                <code>***</code> or <code>{`{flyclip text}`}</code>: Currently selected text (automatically URL percent-encoded).
+                <code>***</code>, <code>{`{query}`}</code>, or <code>{`{flyclip text}`}</code> / <code>{`{flyclip query}`}</code>: Currently selected text (automatically trimmed and URL percent-encoded).
               </li>
               <li>
-                <code>{`{flyclip option <id>}`}</code>: Injects the user&apos;s configured value for option <code>&lt;id&gt;</code>.
+                <code>{`{url}`}</code>, <code>{`{flyclip url}`}</code>, or <code>{`{flyclip raw text}`}</code>: Raw selected text / URL without URL percent-encoding (ideal for combining with <code>requirements: [url]</code>).
+              </li>
+              <li>
+                <code>{`{flyclip option <id>}`}</code> (or <code>{`{popclip option <id>}`}</code>): Injects the user&apos;s configured value for option <code>&lt;id&gt;</code> verbatim.
               </li>
             </ul>
           </div>
@@ -73,10 +76,13 @@ export default function DevVariablesPage() {
           <h3 className="font-bold text-white text-base text-blue-400">URL 模板占位符</h3>
           <ul className="space-y-2 text-xs sm:text-sm text-slate-300">
             <li>
-              <code>***</code> 或 <code>{`{flyclip text}`}</code>：当前用户选中的文本（自动进行标准 URL Percent-Encoding 编码）。
+              <code>***</code>、<code>{`{query}`}</code> 或 <code>{`{flyclip text}`}</code> / <code>{`{flyclip query}`}</code>：选中的文本内容（自动去除首尾空白并进行标准 URL Percent-Encoding 编码）。
             </li>
             <li>
-              <code>{`{flyclip option <id>}`}</code>：插入用户在设置界面中针对该选项配置的当前值。
+              <code>{`{url}`}</code>、<code>{`{flyclip url}`}</code> 或 <code>{`{flyclip raw text}`}</code>：选中的原始文本或链接（保持原始字符<b>不进行百分号转义</b>，推荐配合 <code>requirements: [url]</code> 使用）。
+            </li>
+            <li>
+              <code>{`{flyclip option <id>}`}</code>（兼容 <code>{`{popclip option <id>}`}</code>）：原样插入用户在设置界面中针对该选项配置的当前值。
             </li>
           </ul>
         </div>
