@@ -697,10 +697,10 @@ popclip.pasteText();`);
         <div className="space-y-6 pt-4 border-t border-[var(--border)]">
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
-              <CheckCircle2 className="text-emerald-400" size={20} />
+              <CheckCircle2 className="text-[var(--secondary)]" size={20} />
               <span>{t("converter.reportTitle")} ({report.name})</span>
             </h3>
-            <span className="text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 font-bold border border-emerald-500/20">
+            <span className="text-xs px-2.5 py-1 rounded-full bg-[var(--doc-highlight-soft)] text-[var(--doc-highlight)] font-bold border border-[var(--border)]">
               {lang === "zh" ? `包含 ${report.actionsCount} 个动作` : `${report.actionsCount} actions`}
             </span>
           </div>
@@ -708,12 +708,12 @@ popclip.pasteText();`);
           {/* Fixes and Warnings */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             {report.fixes.length > 0 && (
-              <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-2">
-                <div className="font-bold text-emerald-400 flex items-center gap-1.5">
+              <div className="p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] space-y-2">
+                <div className="font-bold text-[var(--secondary)] flex items-center gap-1.5">
                   <Sparkles size={14} />
                   <span>{t("converter.fixesTitle")} ({report.fixes.length})</span>
                 </div>
-                <ul className="space-y-1 text-emerald-200/90 list-disc pl-4">
+                <ul className="space-y-1 text-[var(--secondary)] list-disc pl-4">
                   {report.fixes.map((f, i) => (
                     <li key={i}>{f}</li>
                   ))}
@@ -747,12 +747,12 @@ popclip.pasteText();`);
                   onClick={handleCopyYaml}
                   className="px-3 py-1.5 rounded-lg bg-[var(--card)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] flex items-center gap-1.5 transition-colors"
                 >
-                  {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
+                  {copied ? <Check size={14} className="text-[var(--secondary)]" /> : <Copy size={14} />}
                   <span>{copied ? t("converter.copied") : t("converter.copyYaml")}</span>
                 </button>
                 <button
                   onClick={handleDownloadFlyclipExtz}
-                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-[var(--foreground)] flex items-center gap-1.5 transition-colors shadow-sm shadow-emerald-500/20"
+                  className="px-3 py-1.5 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-xs font-semibold text-[var(--action-text)] flex items-center gap-1.5 transition-colors shadow-sm"
                 >
                   <Download size={14} />
                   <span>{t("converter.downloadExtz")}</span>

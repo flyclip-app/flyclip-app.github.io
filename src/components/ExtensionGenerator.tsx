@@ -349,7 +349,7 @@ export default function ExtensionGenerator() {
           <div>
             <h2 className="text-xl font-bold text-[var(--foreground)] flex items-center gap-2">
               <span>{lang === "en" ? "Live Extension Generator" : "在线扩展配置生成器"}</span>
-              <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/20">
+              <span className="text-xs px-2.5 py-0.5 rounded-full bg-[var(--doc-highlight-soft)] text-[var(--doc-highlight)] font-semibold border border-[var(--border)]">
                 {lang === "en" ? "i18n & Syntax Editor" : "双语与语法高亮编辑器"}
               </span>
             </h2>
@@ -489,7 +489,7 @@ export default function ExtensionGenerator() {
               >
                 <Code size={18} className={actionType === "javascript" ? "text-emerald-400" : "text-[var(--secondary)]"} />
                 <span className="text-xs">JavaScript</span>
-                <span className="text-[10px] text-emerald-400/80">
+                <span className="text-[10px] text-[var(--secondary)]">
                   {lang === "en" ? "Recommended" : "首选推荐"}
                 </span>
               </button>
@@ -548,7 +548,7 @@ export default function ExtensionGenerator() {
               {/* Presets Bar */}
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <span className="text-xs font-bold text-[var(--secondary)] flex items-center gap-1.5">
-                  <Sparkles size={13} className="text-emerald-400" />
+                  <Sparkles size={13} className="text-[var(--secondary)]" />
                   <span>
                     {lang === "en"
                       ? "JavaScript Code Editor (Syntax Highlighted)"
@@ -579,7 +579,7 @@ export default function ExtensionGenerator() {
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-red-500/80 inline-block" />
                     <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-green-500/80 inline-block" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--doc-highlight)] inline-block" />
                     <span className="text-[var(--secondary)] font-semibold ml-2">action.js</span>
                   </div>
                   <span className="text-[11px] text-[var(--secondary)]">
@@ -628,7 +628,7 @@ export default function ExtensionGenerator() {
                 </div>
               </div>
 
-              <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-[11px] text-emerald-300 space-y-1">
+              <div className="p-3 rounded-lg bg-[var(--well)] border border-[var(--border)] text-[11px] text-[var(--secondary)] space-y-1">
                 <p>
                   {lang === "en" ? (
                     <>
@@ -843,7 +843,7 @@ export default function ExtensionGenerator() {
                   onClick={handleCopy}
                   className="px-2.5 py-1 rounded bg-[var(--card-hover)] hover:bg-[var(--action-hover)] text-[var(--accent)] hover:text-[var(--foreground)] text-xs font-semibold flex items-center gap-1 transition-colors"
                 >
-                  {copied ? <Check size={12} className="text-green-400" /> : <Copy size={12} />}
+                  {copied ? <Check size={12} className="text-[var(--secondary)]" /> : <Copy size={12} />}
                   <span>{copied ? (lang === "en" ? "Copied" : "已复制") : (lang === "en" ? "Copy" : "复制")}</span>
                 </button>
               </div>

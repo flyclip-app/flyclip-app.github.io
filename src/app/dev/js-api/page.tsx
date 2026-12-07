@@ -12,7 +12,7 @@ export default function DevJsApiPage() {
       <div className="space-y-12 text-[var(--secondary)] leading-relaxed text-sm sm:text-base">
         {/* Header */}
         <div>
-          <div className="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">Developer Reference / JavaScript Runtime</div>
+          <div className="text-xs font-bold text-[var(--secondary)] uppercase tracking-wider mb-2">Developer Reference / JavaScript Runtime</div>
           <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">JavaScript API Reference Manual</h1>
           <p className="text-[var(--secondary)]">
             FlyClip features a high-performance QuickJS engine statically embedded with Rust (fully supporting modern ES2020 syntax). This manual documents all global host objects, built-in functions, configuration parameters, and real-world code examples.
@@ -20,12 +20,12 @@ export default function DevJsApiPage() {
         </div>
 
         {/* Runtime Features Badge */}
-        <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs sm:text-sm text-emerald-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-2 font-bold text-emerald-400">
+        <div className="p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] text-xs sm:text-sm text-[var(--secondary)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-2 font-bold text-[var(--secondary)]">
             <Zap size={18} />
             <span>QuickJS Performance: Sub-millisecond cold start · Zero external dependencies · Native cross-platform</span>
           </div>
-          <span className="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-mono font-semibold">
+          <span className="text-[11px] px-2.5 py-1 rounded-full bg-[var(--doc-highlight-soft)] text-[var(--doc-highlight)] font-mono font-semibold">
             ES2020 Full Standard
           </span>
         </div>
@@ -37,7 +37,7 @@ export default function DevJsApiPage() {
             <span>1. Global Host Objects</span>
           </h2>
           <p className="text-xs sm:text-sm text-[var(--secondary)]">
-            When executing JavaScript actions, FlyClip automatically injects global namespaces, supporting both <code className="text-emerald-400 font-bold">flyclip</code> and <code className="text-[var(--accent)] font-bold">popclip</code> as bidirectional equivalent aliases:
+            When executing JavaScript actions, FlyClip automatically injects global namespaces, supporting both <code className="text-[var(--doc-highlight)] font-bold">flyclip</code> and <code className="text-[var(--accent)] font-bold">popclip</code> as bidirectional equivalent aliases:
           </p>
 
           <div className="overflow-x-auto">
@@ -51,62 +51,62 @@ export default function DevJsApiPage() {
               </thead>
               <tbody className="divide-y divide-[var(--border)] text-[var(--secondary)]">
                 <tr>
-                  <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.input</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.input</td>
                   <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
                   <td className="py-3 px-3">Object containing the currently selected text and regex extractions.</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.options</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.options</td>
                   <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
                   <td className="py-3 px-3">Key-value dictionary of user preferences configured for this extension.</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.copy(text) / copyText(text)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.copy(text) / copyText(text)</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                   <td className="py-3 px-3">Writes the specified string to the system clipboard.</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.paste(text?) / pasteText(text?)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.paste(text?) / pasteText(text?)</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                   <td className="py-3 px-3">Simulates Ctrl+V to paste into current focus (or writes text first if provided).</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.readClipboard()</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.readClipboard()</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                   <td className="py-3 px-3">Reads and returns current plain text from the system clipboard.</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.openUrl(url)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.openUrl(url)</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                   <td className="py-3 px-3">Opens the specified URL in the default system browser.</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.showText(text)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.showText(text)</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                   <td className="py-3 px-3">Displays a notification toast / result banner on the floating palette.</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.pressKey(combo)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.pressKey(combo)</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                   <td className="py-3 px-3">Simulates hardware keyboard shortcuts (e.g. <code>&quot;ctrl c&quot;</code>).</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.run(cmd, args)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.run(cmd, args)</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                   <td className="py-3 px-3">Synchronously runs a local executable CLI tool and returns <code>&#123; stdout, stderr, code &#125;</code>.</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.fetch(url, opts)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.fetch(url, opts)</td>
                   <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                   <td className="py-3 px-3">Performs async HTTP/HTTPS requests with custom timeout and body options.</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.process</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.process</td>
                   <td className="py-3 px-3 font-mono text-[var(--secondary)]">string</td>
                   <td className="py-3 px-3">Process name of the active foreground window (e.g. <code>&quot;chrome.exe&quot;</code>).</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.actionIdentifier</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.actionIdentifier</td>
                   <td className="py-3 px-3 font-mono text-[var(--secondary)]">string</td>
                   <td className="py-3 px-3">Identifier of the specific action clicked.</td>
                 </tr>
@@ -118,16 +118,16 @@ export default function DevJsApiPage() {
         {/* 2. flyclip.input */}
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
-            <Sparkles className="text-emerald-400" size={20} />
+            <Sparkles className="text-[var(--secondary)]" size={20} />
             <span>2. Selection Input (flyclip.input)</span>
           </h2>
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
             <ul className="space-y-2 text-xs sm:text-sm">
-              <li><code className="text-emerald-400 font-mono font-bold">flyclip.input.text</code>: Currently selected text (or regex-matched substring if regex is specified).</li>
-              <li><code className="text-emerald-400 font-mono font-bold">flyclip.input.matched</code>: Equivalent alias for <code>text</code>.</li>
-              <li><code className="text-emerald-400 font-mono font-bold">flyclip.input.fullText</code>: Full raw selected string before regex extraction.</li>
+              <li><code className="text-[var(--doc-highlight)] font-mono font-bold">flyclip.input.text</code>: Currently selected text (or regex-matched substring if regex is specified).</li>
+              <li><code className="text-[var(--doc-highlight)] font-mono font-bold">flyclip.input.matched</code>: Equivalent alias for <code>text</code>.</li>
+              <li><code className="text-[var(--doc-highlight)] font-mono font-bold">flyclip.input.fullText</code>: Full raw selected string before regex extraction.</li>
             </ul>
-            <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-emerald-200">
+            <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
               <pre>{`// Example: Get selected text and convert to uppercase
 const text = flyclip.input.text;
 return text.toUpperCase();`}</pre>
@@ -199,7 +199,7 @@ return prefix + " " + flyclip.input.text;`}</pre>
         {/* 5. flyclip.run */}
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
-            <Terminal className="text-emerald-400" size={20} />
+            <Terminal className="text-[var(--secondary)]" size={20} />
             <span>5. Run Native Commands (flyclip.run)</span>
           </h2>
           <p className="text-xs sm:text-sm text-[var(--secondary)]">
@@ -207,11 +207,11 @@ return prefix + " " + flyclip.input.text;`}</pre>
           </p>
 
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
-            <div className="font-mono text-xs text-emerald-300">
+            <div className="font-mono text-xs text-[var(--doc-highlight)]">
               <strong>Signature:</strong> <code>flyclip.run(command: string, args?: string[]): &#123; stdout: string, stderr: string, code: number &#125;</code>
             </div>
 
-            <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-emerald-200">
+            <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
               <pre>{`// Example: Run git status and capture output
 const res = flyclip.run("git", ["status", "--short"]);
 if (res.code !== 0) {
@@ -272,13 +272,13 @@ if (res.ok) {
         {/* 7. Sleep & Built-in Globals */}
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
-            <CheckCircle2 className="text-emerald-400" size={20} />
+            <CheckCircle2 className="text-[var(--secondary)]" size={20} />
             <span>7. Standard Built-in JavaScript Globals</span>
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
               <div className="font-bold text-[var(--foreground)] flex items-center gap-1.5">
-                <span className="text-emerald-400">●</span> JSON Parsing
+                <span className="text-[var(--secondary)]">●</span> JSON Parsing
               </div>
               <code className="text-[var(--secondary)] font-mono block">JSON.parse(str)</code>
               <code className="text-[var(--secondary)] font-mono block">JSON.stringify(obj, null, 2)</code>
@@ -316,7 +316,7 @@ if (res.ok) {
             <ArrowLeft size={14} />
             <span>Prev: Actions</span>
           </Link>
-          <Link href={getLocalizedHref("/dev/generator")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-[var(--foreground)] font-semibold transition-colors">
+          <Link href={getLocalizedHref("/dev/generator")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
             <span>Try in Live Generator</span>
             <ArrowRight size={14} />
           </Link>
@@ -329,7 +329,7 @@ if (res.ok) {
     <div className="space-y-12 text-[var(--secondary)] leading-relaxed text-sm sm:text-base">
       {/* Header */}
       <div>
-        <div className="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">Developer Reference / JavaScript Runtime</div>
+        <div className="text-xs font-bold text-[var(--secondary)] uppercase tracking-wider mb-2">Developer Reference / JavaScript Runtime</div>
         <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">JavaScript 脚本 API 参考手册</h1>
         <p className="text-[var(--secondary)]">
           FlyClip 内置基于 Rust 静态编译的高性能 QuickJS 引擎（完全支持 ES2020 现代语法规范）。本文档详细列出所有全局宿主对象、内置函数、配置参数以及完整实战示例。
@@ -337,12 +337,12 @@ if (res.ok) {
       </div>
 
       {/* Runtime Features Badge */}
-      <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs sm:text-sm text-emerald-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2 font-bold text-emerald-400">
+      <div className="p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] text-xs sm:text-sm text-[var(--secondary)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-2 font-bold text-[var(--secondary)]">
           <Zap size={18} />
           <span>QuickJS 极速运行时特性：微秒级冷启动 · 零外部依赖 · 跨平台通用</span>
         </div>
-        <span className="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-mono font-semibold">
+        <span className="text-[11px] px-2.5 py-1 rounded-full bg-[var(--doc-highlight-soft)] text-[var(--doc-highlight)] font-mono font-semibold">
           ES2020 Full Standard
         </span>
       </div>
@@ -354,7 +354,7 @@ if (res.ok) {
           <span>1. 全局宿主对象 (Global Objects)</span>
         </h2>
         <p className="text-xs sm:text-sm text-[var(--secondary)]">
-          FlyClip 在执行 JavaScript 脚本时会自动注入全局命名空间，支持 <code className="text-emerald-400 font-bold">flyclip</code> 与 <code className="text-[var(--accent)] font-bold">popclip</code> 两个完全等价的全局对象（双向别名完全兼容）：
+          FlyClip 在执行 JavaScript 脚本时会自动注入全局命名空间，支持 <code className="text-[var(--doc-highlight)] font-bold">flyclip</code> 与 <code className="text-[var(--accent)] font-bold">popclip</code> 两个完全等价的全局对象（双向别名完全兼容）：
         </p>
 
         <div className="overflow-x-auto">
@@ -368,62 +368,62 @@ if (res.ok) {
             </thead>
             <tbody className="divide-y divide-[var(--border)] text-[var(--secondary)]">
               <tr>
-                <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.input</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.input</td>
                 <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
                 <td className="py-3 px-3">包含当前用户划词/选区文本的对象。</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.options</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.options</td>
                 <td className="py-3 px-3 font-mono text-[var(--secondary)]">Object</td>
                 <td className="py-3 px-3">获取用户在设置页面配置的扩展参数键值对。</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.copy(text) / copyText(text)</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.copy(text) / copyText(text)</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                 <td className="py-3 px-3">将指定文本写入系统剪贴板。</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.paste(text?) / pasteText(text?)</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.paste(text?) / pasteText(text?)</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                 <td className="py-3 px-3">写入剪贴板并模拟 Ctrl+V 粘贴到当前光标处（不传参使用系统现有内容）。</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.readClipboard()</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.readClipboard()</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                 <td className="py-3 px-3">读取当前系统剪贴板中的纯文本内容。</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.openUrl(url)</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.openUrl(url)</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                 <td className="py-3 px-3">使用系统默认浏览器打开指定 URL。</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.showText(text)</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.showText(text)</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                 <td className="py-3 px-3">在 FlyClip 悬浮栏上展示提示结果字符串。</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.pressKey(combo)</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.pressKey(combo)</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                 <td className="py-3 px-3">底层硬件级模拟键盘按键输入（如 <code>&quot;ctrl c&quot;</code>）。</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.run(cmd, args)</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.run(cmd, args)</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                 <td className="py-3 px-3">跨平台拉起并执行本地外部命令行工具并捕获 <code>&#123; stdout, stderr, code &#125;</code>。</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.fetch(url, opts)</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.fetch(url, opts)</td>
                 <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                 <td className="py-3 px-3">HTTP/HTTPS 网络与本地接口请求（支持 <code>await</code> 与自定义超时）。</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.process</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.process</td>
                 <td className="py-3 px-3 font-mono text-[var(--secondary)]">string</td>
                 <td className="py-3 px-3">当前触发划词的前台应用进程名（如 <code>&quot;chrome.exe&quot;</code>）。</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.actionIdentifier</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.actionIdentifier</td>
                 <td className="py-3 px-3 font-mono text-[var(--secondary)]">string</td>
                 <td className="py-3 px-3">当前被点击执行动作的唯一标识符。</td>
               </tr>
@@ -435,16 +435,16 @@ if (res.ok) {
       {/* 2. flyclip.input */}
       <div className="space-y-4">
         <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
-          <Sparkles className="text-emerald-400" size={20} />
+          <Sparkles className="text-[var(--secondary)]" size={20} />
           <span>2. 输入文本对象 (flyclip.input)</span>
         </h2>
         <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
           <ul className="space-y-2 text-xs sm:text-sm">
-            <li><code className="text-emerald-400 font-mono font-bold">flyclip.input.text</code>：用户当前选中的文本内容（<strong>最常用</strong>，如果动作定义了正则或匹配要求，该字段为匹配后的提取文本）。</li>
-            <li><code className="text-emerald-400 font-mono font-bold">flyclip.input.matched</code>：等同于 <code>text</code>。</li>
-            <li><code className="text-emerald-400 font-mono font-bold">flyclip.input.fullText</code>：用户在界面中划选的完整原始字符串（包含正则提取前的前后文）。</li>
+            <li><code className="text-[var(--doc-highlight)] font-mono font-bold">flyclip.input.text</code>：用户当前选中的文本内容（<strong>最常用</strong>，如果动作定义了正则或匹配要求，该字段为匹配后的提取文本）。</li>
+            <li><code className="text-[var(--doc-highlight)] font-mono font-bold">flyclip.input.matched</code>：等同于 <code>text</code>。</li>
+            <li><code className="text-[var(--doc-highlight)] font-mono font-bold">flyclip.input.fullText</code>：用户在界面中划选的完整原始字符串（包含正则提取前的前后文）。</li>
           </ul>
-          <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-emerald-200">
+          <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
             <pre>{`// 示例：获取选中文本并转换为大写
 const text = flyclip.input.text;
 return text.toUpperCase();`}</pre>
@@ -521,7 +521,7 @@ flyclip.pressKey("ctrl c");`}</pre>
       {/* 5. flyclip.run */}
       <div className="space-y-4">
         <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
-          <Terminal className="text-emerald-400" size={20} />
+          <Terminal className="text-[var(--secondary)]" size={20} />
           <span>5. 执行本地命令行工具 (flyclip.run)</span>
         </h2>
         <p className="text-xs sm:text-sm text-[var(--secondary)]">
@@ -529,11 +529,11 @@ flyclip.pressKey("ctrl c");`}</pre>
         </p>
 
         <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
-          <div className="font-mono text-xs text-emerald-300">
+          <div className="font-mono text-xs text-[var(--doc-highlight)]">
             <strong>函数签名：</strong> <code>flyclip.run(command: string, args?: string[]): &#123; stdout: string, stderr: string, code: number &#125;</code>
           </div>
 
-          <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-emerald-200">
+          <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
             <pre>{`// 示例：调用本地 git 命令行工具并捕获输出
 const res = flyclip.run("git", ["status", "--short"]);
 if (res.code !== 0) {
@@ -637,7 +637,7 @@ flyclip.pressKey("ctrl v");`}</pre>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
-            <div className="font-bold text-emerald-400">1. 读取剪贴板</div>
+            <div className="font-bold text-[var(--secondary)]">1. 读取剪贴板</div>
             <code className="text-[var(--secondary)] font-mono block">flyclip.readClipboard()</code>
             <p className="text-[var(--secondary)] text-[11px]">读取并返回当前系统剪贴板中的纯文本。</p>
           </div>
@@ -672,7 +672,7 @@ flyclip.paste(processed);`}</pre>
       {/* 9. Built-in Standard Libraries */}
       <div className="space-y-4">
         <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
-          <CheckCircle2 className="text-emerald-400" size={20} />
+          <CheckCircle2 className="text-[var(--secondary)]" size={20} />
           <span>9. 标准内置 JavaScript 核心库支持</span>
         </h2>
         <p className="text-xs sm:text-sm text-[var(--secondary)]">
@@ -682,7 +682,7 @@ flyclip.paste(processed);`}</pre>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
             <div className="font-bold text-[var(--foreground)] flex items-center gap-1.5">
-              <span className="text-emerald-400">●</span> JSON 解析与序列化
+              <span className="text-[var(--secondary)]">●</span> JSON 解析与序列化
             </div>
             <code className="text-[var(--secondary)] font-mono block">JSON.parse(str)</code>
             <code className="text-[var(--secondary)] font-mono block">JSON.stringify(obj, null, 2)</code>
@@ -720,7 +720,7 @@ flyclip.paste(processed);`}</pre>
           <ArrowLeft size={14} />
           <span>上一页：动作类型与脚本</span>
         </Link>
-        <Link href={getLocalizedHref("/dev/generator")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-[var(--foreground)] font-semibold transition-colors">
+        <Link href={getLocalizedHref("/dev/generator")} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
           <span>进入在线扩展生成器实测</span>
           <ArrowRight size={14} />
         </Link>

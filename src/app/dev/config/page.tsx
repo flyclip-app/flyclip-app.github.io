@@ -99,7 +99,7 @@ export default function DevConfigPage() {
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-mono text-emerald-400 font-bold">requirements</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">requirements</td>
                   <td className="py-3 px-3">Array / String</td>
                   <td className="py-3 px-3">
                     Activation rules & text narrowing filters. Defaults to <code>[text]</code> (or <code>[paste]</code> for paste commands). See Requirements section below.
@@ -138,7 +138,7 @@ export default function DevConfigPage() {
                   <td className="py-3 px-3">If <code>true</code> (default), preserves and restores original user clipboard contents.</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-mono text-emerald-400">javascript / url / command</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">javascript / url / command</td>
                   <td className="py-3 px-3">String</td>
                   <td className="py-3 px-3">Action execution payload (JavaScript code, URL template, built-in command, or key combo).</td>
                 </tr>
@@ -150,7 +150,7 @@ export default function DevConfigPage() {
         {/* Requirements Specification Section */}
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
-            <Zap size={16} aria-hidden="true" className="text-emerald-400" />
+            <Zap size={16} aria-hidden="true" className="text-[var(--secondary)]" />
             <span>Activation Requirements & Narrowing (<code>requirements</code>)</span>
           </h2>
           <p className="text-xs sm:text-sm text-[var(--secondary)]">
@@ -168,12 +168,12 @@ export default function DevConfigPage() {
               </thead>
               <tbody className="divide-y divide-[var(--border)] text-[var(--secondary)]">
                 <tr>
-                  <td className="py-3 px-3 font-mono text-emerald-400 font-bold">text</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">text</td>
                   <td className="py-3 px-3"><strong>Default</strong>. Matches when non-empty text is selected on screen. <em>Hidden during empty selection / long-press.</em></td>
                   <td className="py-3 px-3">Entire trimmed selected text.</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-3 font-mono text-emerald-400 font-bold">paste</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">paste</td>
                   <td className="py-3 px-3">Matches during <strong>Long-Press / Caret focus / Empty selection</strong> when clipboard is pasteable.</td>
                   <td className="py-3 px-3">Empty string / clipboard context.</td>
                 </tr>
@@ -215,7 +215,7 @@ export default function DevConfigPage() {
         {/* Multilingual Localization Section */}
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
-            <Globe className="text-emerald-400" size={20} />
+            <Globe className="text-[var(--secondary)]" size={20} />
             <span>Multilingual Localization (i18n in Config.yaml)</span>
           </h2>
           <p className="text-xs sm:text-sm text-[var(--secondary)]">
@@ -367,7 +367,7 @@ actions:
                 </td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-mono text-emerald-400 font-bold">requirements</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">requirements</td>
                 <td className="py-3 px-3">Array / String</td>
                 <td className="py-3 px-3">
                   显示门禁与文本收窄规则。缺省默认为 <code>[text]</code>（若 command 为 paste 则默认为 <code>[paste]</code>）。详见下方规范。
@@ -406,7 +406,7 @@ actions:
                 <td className="py-3 px-3">执行后是否还原用户原有的剪贴板内容（默认 true）。</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-mono text-emerald-400">javascript / url / command</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">javascript / url / command</td>
                 <td className="py-3 px-3">String</td>
                 <td className="py-3 px-3">动作的实际实现体（JavaScript 脚本、URL 模板、内置命令或快捷键）。</td>
               </tr>
@@ -418,7 +418,7 @@ actions:
       {/* Requirements Specification Section */}
       <div className="space-y-4">
         <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
-          <Zap size={16} aria-hidden="true" className="text-emerald-400" />
+          <Zap size={16} aria-hidden="true" className="text-[var(--secondary)]" />
           <span>匹配门禁与文本收窄规范 (<code>requirements</code>)</span>
         </h2>
         <p className="text-xs sm:text-sm text-[var(--secondary)]">
@@ -436,12 +436,12 @@ actions:
             </thead>
             <tbody className="divide-y divide-[var(--border)] text-[var(--secondary)]">
               <tr>
-                <td className="py-3 px-3 font-mono text-emerald-400 font-bold">text</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">text</td>
                 <td className="py-3 px-3"><strong>默认值</strong>。屏幕上有选中文本时才显示。<em>在长按/未选中文本时自动隐藏。</em></td>
                 <td className="py-3 px-3">完整的选区文本（自动两端去除空白）。</td>
               </tr>
               <tr>
-                <td className="py-3 px-3 font-mono text-emerald-400 font-bold">paste</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">paste</td>
                 <td className="py-3 px-3">在<strong>输入框长按 / 光标停留 / 未选中文本</strong>时显示，用于快速粘贴。</td>
                 <td className="py-3 px-3">空字符串 / 剪贴板环境。</td>
               </tr>
@@ -483,7 +483,7 @@ actions:
       {/* Multilingual Localization Section */}
       <div className="space-y-4">
         <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
-          <Globe className="text-emerald-400" size={20} />
+          <Globe className="text-[var(--secondary)]" size={20} />
           <span>多语言本地化配置 (i18n 支持)</span>
         </h2>
         <p className="text-xs sm:text-sm text-[var(--secondary)]">

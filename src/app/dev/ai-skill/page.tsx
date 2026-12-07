@@ -119,7 +119,7 @@ export default function DevAiSkillPage() {
 
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
               <div className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                <span className="w-2 h-2 rounded-full bg-[var(--doc-highlight)]" />
                 <span>Antigravity / Cline / Roo Code</span>
               </div>
               <p className="text-xs text-[var(--secondary)]">
@@ -155,7 +155,7 @@ export default function DevAiSkillPage() {
                     onClick={() => copyToClipboard(item.prompt, idx)}
                     className="inline-flex items-center gap-1 text-xs text-[var(--secondary)] hover:text-[var(--foreground)] transition-colors"
                   >
-                    {copiedPrompt === idx ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                    {copiedPrompt === idx ? <Check size={12} className="text-[var(--secondary)]" /> : <Copy size={12} />}
                     <span>{copiedPrompt === idx ? "Copied" : "Copy Prompt"}</span>
                   </button>
                 </div>
@@ -256,7 +256,7 @@ export default function DevAiSkillPage() {
 
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
             <div className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              <span className="w-2 h-2 rounded-full bg-[var(--doc-highlight)]" />
               <span>Antigravity / Cline / Roo Code</span>
             </div>
             <p className="text-xs text-[var(--secondary)]">
@@ -292,7 +292,7 @@ export default function DevAiSkillPage() {
                   onClick={() => copyToClipboard(item.prompt, idx)}
                   className="inline-flex items-center gap-1 text-xs text-[var(--secondary)] hover:text-[var(--foreground)] transition-colors"
                 >
-                  {copiedPrompt === idx ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                  {copiedPrompt === idx ? <Check size={12} className="text-[var(--secondary)]" /> : <Copy size={12} />}
                   <span>{copiedPrompt === idx ? "已复制" : "复制 Prompt"}</span>
                 </button>
               </div>

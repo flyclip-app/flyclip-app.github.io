@@ -60,73 +60,73 @@ export default function DevMigrationPage() {
               <tbody className="divide-y divide-[var(--border)] text-[var(--secondary)]">
                 <tr>
                   <td className="py-3 px-3 font-semibold text-[var(--foreground)]">Extension Folder</td>
-                  <td className="py-3 px-3 font-mono text-emerald-400 font-bold">.flyclipext</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">.flyclipext</td>
                   <td className="py-3 px-3 font-mono text-[var(--secondary)]">.popclipext</td>
                   <td className="py-3 px-3">FlyClip scans both directory extensions, but the package must contain a valid <code>Config.yaml</code>.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-semibold text-[var(--foreground)]">Package Archive</td>
-                  <td className="py-3 px-3 font-mono text-emerald-400 font-bold">.flyclipextz</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">.flyclipextz</td>
                   <td className="py-3 px-3 font-mono text-[var(--secondary)]">.popclipextz</td>
                   <td className="py-3 px-3">Standard zip archive, auto-extracted upon installation.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-semibold text-[var(--foreground)]">Config Format</td>
-                  <td className="py-3 px-3 font-mono text-emerald-400">Config.yaml / Config.json</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">Config.yaml / Config.json</td>
                   <td className="py-3 px-3 font-mono text-[var(--secondary)]">Config.yaml / Config.plist</td>
                   <td className="py-3 px-3"><Terminal size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>Deprecated plist</strong>: XML plist is rejected with helpful guidance; convert to YAML.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-semibold text-[var(--foreground)]">Selection Text</td>
-                  <td className="py-3 px-3 font-mono text-emerald-400">flyclip.input.text</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">flyclip.input.text</td>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">popclip.input.text</td>
                   <td className="py-3 px-3"><CheckCircle2 size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>100% Compatible</strong>: <code>popclip.input.text</code> is fully supported as an alias.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-semibold text-[var(--foreground)]">Regex Match</td>
-                  <td className="py-3 px-3 font-mono text-emerald-400">flyclip.input.matched</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">flyclip.input.matched</td>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">popclip.input.matchedText</td>
                   <td className="py-3 px-3"><CheckCircle2 size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>100% Compatible</strong>: <code>matched</code> and <code>matchedText</code> are aliases.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-semibold text-[var(--foreground)]">Write Clipboard</td>
-                  <td className="py-3 px-3 font-mono text-emerald-400">flyclip.copy(text)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">flyclip.copy(text)</td>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">popclip.copyText(text)</td>
                   <td className="py-3 px-3"><CheckCircle2 size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>100% Compatible</strong>: Both functions are equivalent.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-semibold text-[var(--foreground)]">Trigger Paste</td>
-                  <td className="py-3 px-3 font-mono text-emerald-400">flyclip.paste(text?)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">flyclip.paste(text?)</td>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">popclip.pasteText(text)</td>
                   <td className="py-3 px-3"><CheckCircle2 size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>100% Compatible</strong>: <code>flyclip.paste()</code> also supports calling without arguments to paste current clipboard.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-semibold text-[var(--foreground)]">Read Clipboard</td>
-                  <td className="py-3 px-3 font-mono text-emerald-400">flyclip.readClipboard()</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">flyclip.readClipboard()</td>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">pasteboard.text</td>
                   <td className="py-3 px-3"><CheckCircle2 size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>Supported Both</strong>: You can call <code>flyclip.readClipboard()</code> or read <code>pasteboard.text</code>.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-semibold text-[var(--foreground)]">Async Sleep</td>
-                  <td className="py-3 px-3 font-mono text-emerald-400">await sleep(ms)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">await sleep(ms)</td>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">await sleep(ms)</td>
                   <td className="py-3 px-3"><CheckCircle2 size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>Identical</strong>: Standard global Promise function.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-semibold text-[var(--foreground)]">Base64 Encode/Decode</td>
-                  <td className="py-3 px-3 font-mono text-emerald-400">btoa(str) / atob(b64)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">btoa(str) / atob(b64)</td>
                   <td className="py-3 px-3 font-mono text-[var(--accent)]">btoa(str) / atob(b64)</td>
                   <td className="py-3 px-3"><CheckCircle2 size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>Identical</strong>: Standard Web API globals.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-semibold text-[var(--foreground)]">CLI Command Execution</td>
-                  <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.run(cmd, args)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.run(cmd, args)</td>
                   <td className="py-3 px-3 text-[var(--secondary)]"><Terminal size={15} className="inline align-text-bottom" aria-hidden="true" /> Sandbox restricted</td>
                   <td className="py-3 px-3"><Sparkles size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>Synchronous (No await)</strong>: Returns <code>&#123; stdout, stderr, code &#125;</code> directly.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-semibold text-[var(--foreground)]">HTTP Network Fetch</td>
-                  <td className="py-3 px-3 font-mono text-emerald-400 font-bold">await flyclip.fetch(url, opts)</td>
+                  <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">await flyclip.fetch(url, opts)</td>
                   <td className="py-3 px-3 font-mono text-[var(--secondary)]">require(&quot;axios&quot;)</td>
                   <td className="py-3 px-3"><Sparkles size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>Native Performance</strong>: Built-in Rust HTTP client without external node_modules.</td>
                 </tr>
@@ -201,73 +201,73 @@ export default function DevMigrationPage() {
             <tbody className="divide-y divide-[var(--border)] text-[var(--secondary)]">
               <tr>
                 <td className="py-3 px-3 font-semibold text-[var(--foreground)]">扩展包目录格式</td>
-                <td className="py-3 px-3 font-mono text-emerald-400 font-bold">.flyclipext</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">.flyclipext</td>
                 <td className="py-3 px-3 font-mono text-[var(--secondary)]">.popclipext</td>
                 <td className="py-3 px-3"><AlertTriangle size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>需包含 YAML</strong>：FlyClip 扫描两种目录名，但包内必须包含 <code>Config.yaml</code> 或 <code>Config.json</code>。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-[var(--foreground)]">单文件归档格式</td>
-                <td className="py-3 px-3 font-mono text-emerald-400 font-bold">.flyclipextz</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">.flyclipextz</td>
                 <td className="py-3 px-3 font-mono text-[var(--secondary)]">.popclipextz</td>
                 <td className="py-3 px-3"><AlertTriangle size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>解压后必须含 YAML</strong>：支持双击解压安装，解压后必须包含有效 YAML。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-[var(--foreground)]">配置文件格式</td>
-                <td className="py-3 px-3 font-mono text-emerald-400">Config.yaml / Config.json</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">Config.yaml / Config.json</td>
                 <td className="py-3 px-3 font-mono text-[var(--secondary)]">Config.yaml / Config.plist</td>
                 <td className="py-3 px-3"><Terminal size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>已废弃 plist</strong>：旧版 <code>Config.plist</code> 会明确报错拒绝，需转换为 YAML。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-[var(--foreground)]">选区输入对象</td>
-                <td className="py-3 px-3 font-mono text-emerald-400">flyclip.input.text</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">flyclip.input.text</td>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">popclip.input.text</td>
                 <td className="py-3 px-3"><CheckCircle2 size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>100% 兼容</strong>：在 FlyClip 中调 <code>popclip.input.text</code> 完全等价。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-[var(--foreground)]">正则收窄文本</td>
-                <td className="py-3 px-3 font-mono text-emerald-400">flyclip.input.matched</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">flyclip.input.matched</td>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">popclip.input.matchedText</td>
                 <td className="py-3 px-3"><CheckCircle2 size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>100% 兼容</strong>：<code>matched</code> 与 <code>matchedText</code> 互为别名。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-[var(--foreground)]">写入剪贴板</td>
-                <td className="py-3 px-3 font-mono text-emerald-400">flyclip.copy(text)</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">flyclip.copy(text)</td>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">popclip.copyText(text)</td>
                 <td className="py-3 px-3"><CheckCircle2 size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>100% 兼容</strong>：两个函数完全等价可用。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-[var(--foreground)]">触发粘贴</td>
-                <td className="py-3 px-3 font-mono text-emerald-400">flyclip.paste(text?)</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">flyclip.paste(text?)</td>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">popclip.pasteText(text)</td>
                 <td className="py-3 px-3"><CheckCircle2 size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>100% 兼容</strong>：<code>flyclip.paste()</code> 还支持不传参保留现有剪贴板粘贴。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-[var(--foreground)]">读取剪贴板纯文本</td>
-                <td className="py-3 px-3 font-mono text-emerald-400">flyclip.readClipboard()</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">flyclip.readClipboard()</td>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">pasteboard.text</td>
                 <td className="py-3 px-3"><CheckCircle2 size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>双向支持</strong>：既可调用 <code>readClipboard()</code>，也可读取 <code>pasteboard.text</code>。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-[var(--foreground)]">异步延时等待</td>
-                <td className="py-3 px-3 font-mono text-emerald-400">await sleep(ms)</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">await sleep(ms)</td>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">await sleep(ms)</td>
                 <td className="py-3 px-3"><CheckCircle2 size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>完全一致</strong>：均为内置全局 Promise 函数。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-[var(--foreground)]">Base64 编解码</td>
-                <td className="py-3 px-3 font-mono text-emerald-400">btoa(str) / atob(b64)</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)]">btoa(str) / atob(b64)</td>
                 <td className="py-3 px-3 font-mono text-[var(--accent)]">btoa(str) / atob(b64)</td>
                 <td className="py-3 px-3"><CheckCircle2 size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>完全一致</strong>：标准 Web API 全局可用。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-[var(--foreground)]">调用本地 CLI 命令行</td>
-                <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.run(cmd, args)</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">flyclip.run(cmd, args)</td>
                 <td className="py-3 px-3 text-[var(--secondary)]"><Terminal size={15} className="inline align-text-bottom" aria-hidden="true" /> 受沙盒限制无法直接调用</td>
                 <td className="py-3 px-3"><Sparkles size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>同步函数（无需 await）</strong>：直接返回 <code>&#123; stdout, stderr, code &#125;</code>。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-semibold text-[var(--foreground)]">网络 HTTP 请求</td>
-                <td className="py-3 px-3 font-mono text-emerald-400 font-bold">await flyclip.fetch(url, opts)</td>
+                <td className="py-3 px-3 font-mono text-[var(--doc-highlight)] font-bold">await flyclip.fetch(url, opts)</td>
                 <td className="py-3 px-3 font-mono text-[var(--secondary)]">require(&quot;axios&quot;)</td>
                 <td className="py-3 px-3"><Sparkles size={15} className="inline align-text-bottom" aria-hidden="true" /> <strong>极速轻量</strong>：FlyClip 内置 Rust 原生 HTTP 客户端，零外部 node 依赖。</td>
               </tr>
