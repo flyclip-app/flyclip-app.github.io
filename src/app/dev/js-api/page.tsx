@@ -62,42 +62,42 @@ export default function DevJsApiPage() {
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.copy(text) / copyText(text)</td>
-                  <td className="py-3 px-3 font-mono text-cyan-400">Function</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                   <td className="py-3 px-3">Writes the specified string to the system clipboard.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.paste(text?) / pasteText(text?)</td>
-                  <td className="py-3 px-3 font-mono text-cyan-400">Function</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                   <td className="py-3 px-3">Simulates Ctrl+V to paste into current focus (or writes text first if provided).</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.readClipboard()</td>
-                  <td className="py-3 px-3 font-mono text-cyan-400">Function</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                   <td className="py-3 px-3">Reads and returns current plain text from the system clipboard.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.openUrl(url)</td>
-                  <td className="py-3 px-3 font-mono text-cyan-400">Function</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                   <td className="py-3 px-3">Opens the specified URL in the default system browser.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.showText(text)</td>
-                  <td className="py-3 px-3 font-mono text-cyan-400">Function</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                   <td className="py-3 px-3">Displays a notification toast / result banner on the floating palette.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.pressKey(combo)</td>
-                  <td className="py-3 px-3 font-mono text-cyan-400">Function</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                   <td className="py-3 px-3">Simulates hardware keyboard shortcuts (e.g. <code>&quot;ctrl c&quot;</code>).</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.run(cmd, args)</td>
-                  <td className="py-3 px-3 font-mono text-cyan-400">Function</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                   <td className="py-3 px-3">Synchronously runs a local executable CLI tool and returns <code>&#123; stdout, stderr, code &#125;</code>.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.fetch(url, opts)</td>
-                  <td className="py-3 px-3 font-mono text-cyan-400">Function</td>
+                  <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                   <td className="py-3 px-3">Performs async HTTP/HTTPS requests with custom timeout and body options.</td>
                 </tr>
                 <tr>
@@ -158,7 +158,7 @@ return prefix + " " + flyclip.input.text;`}</pre>
         {/* 4. flyclip.pressKey */}
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
-            <Keyboard className="text-cyan-400" size={20} />
+            <Keyboard className="text-[var(--ink-secondary)]" size={20} />
             <span>4. Keyboard Simulation (flyclip.pressKey)</span>
           </h2>
           <p className="text-xs sm:text-sm text-[var(--secondary)]">
@@ -166,7 +166,7 @@ return prefix + " " + flyclip.input.text;`}</pre>
           </p>
 
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
-            <div className="font-mono text-xs text-cyan-300">
+            <div className="font-mono text-xs text-[var(--ink-secondary)]">
               <strong>Signature:</strong> <code>flyclip.pressKey(combo: string): boolean</code>
             </div>
 
@@ -174,22 +174,22 @@ return prefix + " " + flyclip.input.text;`}</pre>
               <h4 className="font-bold text-[var(--foreground)] text-xs uppercase tracking-wider">Supported Key Combos:</h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
                 <div className="p-2.5 rounded bg-[var(--well)] border border-[var(--border)] text-[var(--foreground)]">
-                  <span className="text-cyan-400">&quot;ctrl c&quot;</span> <span className="text-[var(--secondary)]">// Copy</span>
+                  <span className="text-[var(--ink-secondary)]">&quot;ctrl c&quot;</span> <span className="text-[var(--secondary)]">// Copy</span>
                 </div>
                 <div className="p-2.5 rounded bg-[var(--well)] border border-[var(--border)] text-[var(--foreground)]">
-                  <span className="text-cyan-400">&quot;ctrl v&quot;</span> <span className="text-[var(--secondary)]">// Paste</span>
+                  <span className="text-[var(--ink-secondary)]">&quot;ctrl v&quot;</span> <span className="text-[var(--secondary)]">// Paste</span>
                 </div>
                 <div className="p-2.5 rounded bg-[var(--well)] border border-[var(--border)] text-[var(--foreground)]">
-                  <span className="text-cyan-400">&quot;ctrl shift f&quot;</span> <span className="text-[var(--secondary)]">// Global Search</span>
+                  <span className="text-[var(--ink-secondary)]">&quot;ctrl shift f&quot;</span> <span className="text-[var(--secondary)]">// Global Search</span>
                 </div>
                 <div className="p-2.5 rounded bg-[var(--well)] border border-[var(--border)] text-[var(--foreground)]">
-                  <span className="text-cyan-400">&quot;alt f4&quot;</span> <span className="text-[var(--secondary)]">// Close Window</span>
+                  <span className="text-[var(--ink-secondary)]">&quot;alt f4&quot;</span> <span className="text-[var(--secondary)]">// Close Window</span>
                 </div>
                 <div className="p-2.5 rounded bg-[var(--well)] border border-[var(--border)] text-[var(--foreground)]">
-                  <span className="text-cyan-400">&quot;enter&quot; / &quot;escape&quot;</span> <span className="text-[var(--secondary)]">// Enter / Esc</span>
+                  <span className="text-[var(--ink-secondary)]">&quot;enter&quot; / &quot;escape&quot;</span> <span className="text-[var(--secondary)]">// Enter / Esc</span>
                 </div>
                 <div className="p-2.5 rounded bg-[var(--well)] border border-[var(--border)] text-[var(--foreground)]">
-                  <span className="text-cyan-400">&quot;wait 50&quot;</span> <span className="text-[var(--secondary)]">// 50ms pause</span>
+                  <span className="text-[var(--ink-secondary)]">&quot;wait 50&quot;</span> <span className="text-[var(--secondary)]">// 50ms pause</span>
                 </div>
               </div>
             </div>
@@ -294,7 +294,7 @@ if (res.ok) {
 
             <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
               <div className="font-bold text-[var(--foreground)] flex items-center gap-1.5">
-                <span className="text-cyan-400">●</span> URL Encoding & Base64
+                <span className="text-[var(--ink-secondary)]">●</span> URL Encoding & Base64
               </div>
               <code className="text-[var(--secondary)] font-mono block">encodeURIComponent(text)</code>
               <code className="text-[var(--secondary)] font-mono block">btoa(str) / atob(str)</code>
@@ -379,42 +379,42 @@ if (res.ok) {
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.copy(text) / copyText(text)</td>
-                <td className="py-3 px-3 font-mono text-cyan-400">Function</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                 <td className="py-3 px-3">将指定文本写入系统剪贴板。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.paste(text?) / pasteText(text?)</td>
-                <td className="py-3 px-3 font-mono text-cyan-400">Function</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                 <td className="py-3 px-3">写入剪贴板并模拟 Ctrl+V 粘贴到当前光标处（不传参使用系统现有内容）。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.readClipboard()</td>
-                <td className="py-3 px-3 font-mono text-cyan-400">Function</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                 <td className="py-3 px-3">读取当前系统剪贴板中的纯文本内容。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.openUrl(url)</td>
-                <td className="py-3 px-3 font-mono text-cyan-400">Function</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                 <td className="py-3 px-3">使用系统默认浏览器打开指定 URL。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.showText(text)</td>
-                <td className="py-3 px-3 font-mono text-cyan-400">Function</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                 <td className="py-3 px-3">在 FlyClip 悬浮栏上展示提示结果字符串。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.pressKey(combo)</td>
-                <td className="py-3 px-3 font-mono text-cyan-400">Function</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                 <td className="py-3 px-3">底层硬件级模拟键盘按键输入（如 <code>&quot;ctrl c&quot;</code>）。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.run(cmd, args)</td>
-                <td className="py-3 px-3 font-mono text-cyan-400">Function</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                 <td className="py-3 px-3">跨平台拉起并执行本地外部命令行工具并捕获 <code>&#123; stdout, stderr, code &#125;</code>。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-emerald-400 font-bold">flyclip.fetch(url, opts)</td>
-                <td className="py-3 px-3 font-mono text-cyan-400">Function</td>
+                <td className="py-3 px-3 font-mono text-[var(--ink-secondary)]">Function</td>
                 <td className="py-3 px-3">HTTP/HTTPS 网络与本地接口请求（支持 <code>await</code> 与自定义超时）。</td>
               </tr>
               <tr>
@@ -475,7 +475,7 @@ return prefix + " " + flyclip.input.text;`}</pre>
       {/* 4. flyclip.pressKey */}
       <div className="space-y-4">
         <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
-          <Keyboard className="text-cyan-400" size={20} />
+          <Keyboard className="text-[var(--ink-secondary)]" size={20} />
           <span>4. 键盘按键模拟 (flyclip.pressKey)</span>
         </h2>
         <p className="text-xs sm:text-sm text-[var(--secondary)]">
@@ -483,7 +483,7 @@ return prefix + " " + flyclip.input.text;`}</pre>
         </p>
 
         <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
-          <div className="font-mono text-xs text-cyan-300">
+          <div className="font-mono text-xs text-[var(--ink-secondary)]">
             <strong>函数签名：</strong> <code>flyclip.pressKey(combo: string): boolean</code>
           </div>
 
@@ -491,27 +491,27 @@ return prefix + " " + flyclip.input.text;`}</pre>
             <h4 className="font-bold text-[var(--foreground)] text-xs uppercase tracking-wider">支持的按键语法示例：</h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
               <div className="p-2.5 rounded bg-[var(--well)] border border-[var(--border)] text-[var(--foreground)]">
-                <span className="text-cyan-400">&quot;ctrl c&quot;</span> <span className="text-[var(--secondary)]">// 复制</span>
+                <span className="text-[var(--ink-secondary)]">&quot;ctrl c&quot;</span> <span className="text-[var(--secondary)]">// 复制</span>
               </div>
               <div className="p-2.5 rounded bg-[var(--well)] border border-[var(--border)] text-[var(--foreground)]">
-                <span className="text-cyan-400">&quot;ctrl v&quot;</span> <span className="text-[var(--secondary)]">// 粘贴</span>
+                <span className="text-[var(--ink-secondary)]">&quot;ctrl v&quot;</span> <span className="text-[var(--secondary)]">// 粘贴</span>
               </div>
               <div className="p-2.5 rounded bg-[var(--well)] border border-[var(--border)] text-[var(--foreground)]">
-                <span className="text-cyan-400">&quot;ctrl shift f&quot;</span> <span className="text-[var(--secondary)]">// 全局查找</span>
+                <span className="text-[var(--ink-secondary)]">&quot;ctrl shift f&quot;</span> <span className="text-[var(--secondary)]">// 全局查找</span>
               </div>
               <div className="p-2.5 rounded bg-[var(--well)] border border-[var(--border)] text-[var(--foreground)]">
-                <span className="text-cyan-400">&quot;alt f4&quot;</span> <span className="text-[var(--secondary)]">// 关闭窗口</span>
+                <span className="text-[var(--ink-secondary)]">&quot;alt f4&quot;</span> <span className="text-[var(--secondary)]">// 关闭窗口</span>
               </div>
               <div className="p-2.5 rounded bg-[var(--well)] border border-[var(--border)] text-[var(--foreground)]">
-                <span className="text-cyan-400">&quot;enter&quot; / &quot;escape&quot;</span> <span className="text-[var(--secondary)]">// 回车 / 退出</span>
+                <span className="text-[var(--ink-secondary)]">&quot;enter&quot; / &quot;escape&quot;</span> <span className="text-[var(--secondary)]">// 回车 / 退出</span>
               </div>
               <div className="p-2.5 rounded bg-[var(--well)] border border-[var(--border)] text-[var(--foreground)]">
-                <span className="text-cyan-400">&quot;wait 50&quot;</span> <span className="text-[var(--secondary)]">// 延时 50ms</span>
+                <span className="text-[var(--ink-secondary)]">&quot;wait 50&quot;</span> <span className="text-[var(--secondary)]">// 延时 50ms</span>
               </div>
             </div>
           </div>
 
-          <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-cyan-200">
+          <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--ink-secondary)]">
             <pre>{`// 示例：复制选中文本并触发快捷键
 flyclip.pressKey("ctrl c");`}</pre>
           </div>
@@ -628,7 +628,7 @@ flyclip.pressKey("ctrl v");`}</pre>
       {/* Clipboard Operations */}
       <div className="space-y-4">
         <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
-          <Code className="text-cyan-400" size={20} />
+          <Code className="text-[var(--ink-secondary)]" size={20} />
           <span>8. 剪贴板三大操作函数 (readClipboard / copy / paste)</span>
         </h2>
         <p className="text-xs sm:text-sm text-[var(--secondary)]">
@@ -649,7 +649,7 @@ flyclip.pressKey("ctrl v");`}</pre>
           </div>
 
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
-            <div className="font-bold text-cyan-400">📋 3. 模拟粘贴到光标处</div>
+            <div className="font-bold text-[var(--ink-secondary)]">📋 3. 模拟粘贴到光标处</div>
             <code className="text-[var(--secondary)] font-mono block">flyclip.paste(text?)</code>
             <p className="text-[var(--secondary)] text-[11px]">模拟按下 Ctrl+V 快捷键将文本粘贴至焦点输入框。</p>
           </div>
@@ -657,7 +657,7 @@ flyclip.pressKey("ctrl v");`}</pre>
 
         <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
           <h4 className="font-bold text-[var(--foreground)] text-xs uppercase tracking-wider">实战代码示例：</h4>
-          <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-cyan-200 space-y-2">
+          <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--ink-secondary)] space-y-2">
             <div className="text-[var(--secondary)]">// 示例 1: 读取当前剪贴板并在前后加工后写回</div>
             <pre>{`const current = flyclip.readClipboard();
 flyclip.copy("【备份】" + current);`}</pre>
@@ -698,7 +698,7 @@ flyclip.paste(processed);`}</pre>
 
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
             <div className="font-bold text-[var(--foreground)] flex items-center gap-1.5">
-              <span className="text-cyan-400">●</span> URL 编解码与 Base64
+              <span className="text-[var(--ink-secondary)]">●</span> URL 编解码与 Base64
             </div>
             <code className="text-[var(--secondary)] font-mono block">encodeURIComponent(text)</code>
             <code className="text-[var(--secondary)] font-mono block">btoa(str) / atob(str)</code>

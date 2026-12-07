@@ -114,7 +114,7 @@ export default function HeroDemo() {
             onClick={() => handleAction("upper")}
             className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-[var(--foreground)] hover:bg-white/10 transition-colors"
           >
-            <Type size={13} className="text-indigo-400" />
+            <Type size={13} className="text-[var(--ink-secondary)]" />
             <span>{lang === "en" ? "Upper" : "大写"}</span>
           </button>
           <button

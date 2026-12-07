@@ -124,8 +124,8 @@ export default function ExtensionIcon({ icon, name, className = "w-5 h-5", size 
   // Check if we have an inline SVG for this brand
   if (normalizedKey && SVG_ICONS[normalizedKey]) {
     return (
-      <div className={`${className} text-blue-400 flex items-center justify-center flex-shrink-0`}>
-        {SVG_ICONS[normalizedKey]("#60a5fa")}
+      <div className={`${className} text-[var(--ink-secondary)] flex items-center justify-center flex-shrink-0`}>
+        {SVG_ICONS[normalizedKey]("var(--ink-secondary)")}
       </div>
     );
   }

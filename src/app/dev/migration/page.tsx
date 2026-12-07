@@ -43,7 +43,7 @@ export default function DevMigrationPage() {
         {/* 1. Comparison Table */}
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
-            <Layers className="text-cyan-400" size={20} />
+            <Layers className="text-[var(--ink-secondary)]" size={20} />
             <span>1. PopClip vs. FlyClip Comprehensive Comparison Table</span>
           </h2>
 
@@ -184,7 +184,7 @@ export default function DevMigrationPage() {
       {/* 1. PopClip vs FlyClip Comprehensive Comparison Table */}
       <div className="space-y-4">
         <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
-          <Layers className="text-cyan-400" size={20} />
+          <Layers className="text-[var(--ink-secondary)]" size={20} />
           <span>1. PopClip 与 FlyClip 语法与功能全景对照表</span>
         </h2>
 

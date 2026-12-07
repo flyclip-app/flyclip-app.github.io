@@ -50,7 +50,7 @@ function highlightJavaScript(code: string): string {
     } else if (groups.keyword) {
       html += `<span class="text-purple-400 font-semibold">${matchedText}</span>`;
     } else if (groups.flyclip) {
-      html += `<span class="text-cyan-300 font-bold">${matchedText}</span>`;
+      html += `<span class="text-[var(--ink-secondary)] font-bold">${matchedText}</span>`;
     } else if (groups.builtin) {
       html += `<span class="text-amber-300">${matchedText}</span>`;
     } else if (groups.boolean) {
@@ -102,7 +102,7 @@ function highlightYAML(yaml: string): string {
         } else if (value.trim().length > 0) {
           valHtml = ` <span class="text-[var(--foreground)]">${escapeHtml(value.trim())}</span>`;
         }
-        return `${indent}<span class="text-cyan-400 font-semibold">${key}</span><span class="text-[var(--secondary)]">${colon}</span>${valHtml}`;
+        return `${indent}<span class="text-[var(--ink-secondary)] font-semibold">${key}</span><span class="text-[var(--secondary)]">${colon}</span>${valHtml}`;
       }
       return escapeHtml(line);
     })
@@ -617,7 +617,7 @@ export default function ExtensionGenerator() {
                         }
                       }}
                       spellCheck={false}
-                      className="absolute inset-0 w-full h-full p-3 m-0 bg-transparent text-transparent caret-cyan-400 font-mono text-xs leading-5 whitespace-pre-wrap break-all focus:outline-none resize-none z-10 selection:bg-[var(--card-hover)] selection:text-[var(--foreground)]"
+                      className="absolute inset-0 w-full h-full p-3 m-0 bg-transparent text-transparent caret-[var(--ink-secondary)] font-mono text-xs leading-5 whitespace-pre-wrap break-all focus:outline-none resize-none z-10 selection:bg-[var(--card-hover)] selection:text-[var(--foreground)]"
                       placeholder={
                         lang === "en"
                           ? "// Enter JavaScript code here. Access flyclip.input.text, flyclip.pressKey, flyclip.fetch, etc."
@@ -738,7 +738,7 @@ export default function ExtensionGenerator() {
                   type="checkbox"
                   checked={hasOptions}
                   onChange={(e) => setHasOptions(e.target.checked)}
-                  className="w-4 h-4 rounded text-blue-600 bg-[var(--well)] border-[var(--border)] focus:ring-0"
+                  className="w-4 h-4 rounded text-[var(--ink-secondary)] bg-[var(--well)] border-[var(--border)] focus:ring-0"
                 />
                 <span>{lang === "en" ? "Declare Configurable Options" : "添加扩展配置选项 (Options)"}</span>
               </label>
