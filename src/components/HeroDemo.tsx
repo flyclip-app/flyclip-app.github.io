@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { Copy, Globe, Type, Calculator, Search, Check } from "lucide-react";
+import { Copy, Globe, Type, Calculator, Clock, Search, Check } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageContext";
 
 export default function HeroDemo() {
@@ -17,16 +17,16 @@ export default function HeroDemo() {
 
   const samples = lang === "en"
     ? [
-        { label: "🌐 Translate Demo", value: "FlyClip provides instant text actions on Windows with zero latency." },
-        { label: "🧮 Math Calc", value: "128 * 1024 / 4" },
-        { label: "Aa Case Convert", value: "get_user_profile_data" },
-        { label: "⏱️ Unix Timestamp", value: "1773676800" },
+        { icon: Globe, label: "Translate Demo", value: "FlyClip provides instant text actions on Windows with zero latency." },
+        { icon: Calculator, label: "Math Calc", value: "128 * 1024 / 4" },
+        { icon: Type, label: "Case Convert", value: "get_user_profile_data" },
+        { icon: Clock, label: "Unix Timestamp", value: "1773676800" },
       ]
     : [
-        { label: "🌐 翻译示例", value: "FlyClip provides instant text actions on Windows with zero latency." },
-        { label: "🧮 数学计算", value: "128 * 1024 / 4" },
-        { label: "Aa 命名转换", value: "get_user_profile_data" },
-        { label: "⏱️ Unix 时间戳", value: "1773676800" },
+        { icon: Globe, label: "翻译示例", value: "FlyClip provides instant text actions on Windows with zero latency." },
+        { icon: Calculator, label: "数学计算", value: "128 * 1024 / 4" },
+        { icon: Type, label: "命名转换", value: "get_user_profile_data" },
+        { icon: Clock, label: "Unix 时间戳", value: "1773676800" },
       ];
 
   const handleAction = (type: string) => {
@@ -85,8 +85,9 @@ export default function HeroDemo() {
               setText(s.value);
               setOutput(null);
             }}
-            className="px-2.5 py-1 rounded-md bg-[var(--well)] border border-[var(--border)] hover:border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--well)] border border-[var(--border)] hover:border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"
           >
+            <s.icon size={14} aria-hidden="true" />
             {s.label}
           </button>
         ))}

@@ -107,7 +107,6 @@ export default function Navbar() {
                   }`}
                 >
                   <span className="flex items-center gap-2">
-                    <span>🇨🇳</span>
                     <span>简体中文</span>
                   </span>
                   {lang === "zh" && <Check size={14} className="text-[var(--accent)]" />}
@@ -123,7 +122,6 @@ export default function Navbar() {
                   }`}
                 >
                   <span className="flex items-center gap-2">
-                    <span>🇺🇸</span>
                     <span>English</span>
                   </span>
                   {lang === "en" && <Check size={14} className="text-[var(--accent)]" />}
