@@ -35,27 +35,27 @@ export default function DocsSidebar({ sections, basePath }: Props) {
   return (
     <>
       {/* Mobile Drawer Trigger */}
-      <div className="lg:hidden sticky top-16 z-40 bg-[#14161d] border-b border-[#2d3142] px-4 py-2.5 flex items-center justify-between">
+      <div className="lg:hidden sticky top-16 z-40 bg-[var(--well)] border-b border-[var(--border)] px-4 py-2.5 flex items-center justify-between">
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-white"
+          className="flex items-center gap-2 text-xs font-semibold text-[var(--secondary)] hover:text-[var(--foreground)]"
         >
           {isOpen ? <X size={16} /> : <Menu size={16} />}
           <span>{lang === "zh" ? "文档导航目录" : "Documentation Menu"}</span>
         </button>
-        <span className="text-xs text-slate-500">FlyClip Docs</span>
+        <span className="text-xs text-[var(--secondary)]">FlyClip Docs</span>
       </div>
 
       {/* Sidebar Content */}
       <aside
-        className={`fixed lg:sticky top-16 z-30 lg:z-auto h-[calc(100vh-4rem)] w-64 flex-shrink-0 bg-[#0d0e12] lg:bg-transparent border-r border-[#2d3142] overflow-y-auto px-4 py-6 transition-transform duration-200 lg:translate-x-0 ${
+        className={`fixed lg:sticky top-16 z-30 lg:z-auto h-[calc(100vh-4rem)] w-64 flex-shrink-0 bg-[var(--background)] lg:bg-transparent border-r border-[var(--border)] overflow-y-auto px-4 py-6 transition-transform duration-200 lg:translate-x-0 ${
           isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
         <div className="space-y-6">
           {activeSections.map((section, idx) => (
             <div key={idx}>
-              <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5 px-2">
+              <h4 className="text-xs font-bold text-[var(--secondary)] uppercase tracking-wider mb-2.5 px-2">
                 {section.title}
               </h4>
               <ul className="space-y-1">
@@ -78,13 +78,13 @@ export default function DocsSidebar({ sections, basePath }: Props) {
                         onClick={() => setIsOpen(false)}
                         className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
                           isActive
-                            ? "bg-blue-500/15 text-blue-400 font-semibold border-l-2 border-blue-500 rounded-l-none"
-                            : "text-slate-400 hover:text-slate-200 hover:bg-[#1c1e27]"
+                            ? "bg-[var(--card-hover)] text-[var(--accent)] font-semibold border-l-2 border-[var(--border)] rounded-l-none"
+                            : "text-[var(--secondary)] hover:text-[var(--foreground)] hover:bg-[var(--card)]"
                         }`}
                       >
                         <span className="truncate">{item.title}</span>
                         {item.badge && (
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-400 font-bold">
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--card-hover)] text-[var(--accent)] font-bold">
                             {item.badge}
                           </span>
                         )}

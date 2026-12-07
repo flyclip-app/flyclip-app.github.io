@@ -135,7 +135,7 @@ export default function ExtensionIcon({ icon, name, className = "w-5 h-5", size 
   const displayBadge = isShort ? icon : (name ? name.slice(0, 2).toUpperCase() : "⚡");
 
   return (
-    <span className="font-extrabold text-xs select-none tracking-tight text-blue-400 flex items-center justify-center">
+    <span className="font-extrabold text-xs select-none tracking-tight text-[var(--accent)] flex items-center justify-center">
       {displayBadge}
     </span>
   );

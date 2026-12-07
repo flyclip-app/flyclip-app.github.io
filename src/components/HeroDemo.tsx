@@ -59,25 +59,25 @@ export default function HeroDemo() {
   };
 
   return (
-    <div className="w-full max-w-3xl mx-auto bg-[#1c1e27] border border-[#2d3142] rounded-2xl shadow-2xl p-6 text-left relative overflow-hidden">
+    <div className="w-full max-w-3xl mx-auto bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl p-6 text-left relative overflow-hidden">
       {/* Top Titlebar */}
-      <div className="flex items-center justify-between pb-4 border-b border-[#2d3142] mb-5">
+      <div className="flex items-center justify-between pb-4 border-b border-[var(--border)] mb-5">
         <div className="flex items-center gap-2">
           <span className="w-3 h-3 rounded-full bg-red-500/80" />
           <span className="w-3 h-3 rounded-full bg-yellow-500/80" />
           <span className="w-3 h-3 rounded-full bg-green-500/80" />
-          <span className="text-xs font-semibold text-slate-400 ml-2">
+          <span className="text-xs font-semibold text-[var(--secondary)] ml-2">
             {lang === "en" ? "Live Action Bar Preview" : "在线交互体验 · Simulated Action Bar"}
           </span>
         </div>
-        <span className="text-xs text-slate-500">
+        <span className="text-xs text-[var(--secondary)]">
           {lang === "en" ? "Select text or click samples" : "在下方划选或点击快捷示例"}
         </span>
       </div>
 
       {/* Preset Samples */}
       <div className="flex flex-wrap items-center gap-2 mb-4">
-        <span className="text-xs text-slate-500">{lang === "en" ? "Presets:" : "预设测试:"}</span>
+        <span className="text-xs text-[var(--secondary)]">{lang === "en" ? "Presets:" : "预设测试:"}</span>
         {samples.map((s) => (
           <button
             key={s.label}
@@ -85,7 +85,7 @@ export default function HeroDemo() {
               setText(s.value);
               setOutput(null);
             }}
-            className="px-2.5 py-1 rounded-md bg-[#14161d] border border-[#2d3142] hover:border-blue-500 text-xs text-slate-300 transition-colors"
+            className="px-2.5 py-1 rounded-md bg-[var(--well)] border border-[var(--border)] hover:border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"
           >
             {s.label}
           </button>
@@ -95,38 +95,38 @@ export default function HeroDemo() {
       {/* Simulated Desktop Editor & Floating FlyClip Bar */}
       <div className="relative pt-10">
         {/* Floating Bar */}
-        <div className="absolute top-0 left-6 z-20 flex items-center gap-1 p-1.5 bg-[#17181c] border border-[#34363e] rounded-xl shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+        <div className="absolute top-0 left-6 z-20 flex items-center gap-1 p-1.5 bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-2xl animate-in fade-in zoom-in-95 duration-200">
           <button
             onClick={() => handleAction("copy")}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-200 hover:bg-white/10 transition-colors"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-[var(--foreground)] hover:bg-white/10 transition-colors"
           >
             {copied ? <Check size={13} className="text-green-400" /> : <Copy size={13} />}
             <span>{lang === "en" ? "Copy" : "复制"}</span>
           </button>
           <button
             onClick={() => handleAction("translate")}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-200 hover:bg-white/10 transition-colors"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-[var(--foreground)] hover:bg-white/10 transition-colors"
           >
-            <Globe size={13} className="text-blue-400" />
+            <Globe size={13} className="text-[var(--accent)]" />
             <span>{lang === "en" ? "Translate" : "翻译"}</span>
           </button>
           <button
             onClick={() => handleAction("upper")}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-200 hover:bg-white/10 transition-colors"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-[var(--foreground)] hover:bg-white/10 transition-colors"
           >
             <Type size={13} className="text-indigo-400" />
             <span>{lang === "en" ? "Upper" : "大写"}</span>
           </button>
           <button
             onClick={() => handleAction("calc")}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-200 hover:bg-white/10 transition-colors"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-[var(--foreground)] hover:bg-white/10 transition-colors"
           >
             <Calculator size={13} className="text-amber-400" />
             <span>{lang === "en" ? "Calc" : "计算"}</span>
           </button>
           <button
             onClick={() => handleAction("search")}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-200 hover:bg-white/10 transition-colors"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-[var(--foreground)] hover:bg-white/10 transition-colors"
           >
             <Search size={13} className="text-emerald-400" />
             <span>{lang === "en" ? "Search" : "搜索"}</span>
@@ -139,7 +139,7 @@ export default function HeroDemo() {
           contentEditable
           suppressContentEditableWarning
           onBlur={(e) => setText(e.currentTarget.innerText)}
-          className="w-full min-h-[90px] p-4 rounded-xl bg-[#14161d] border border-[#2d3142] text-slate-100 font-normal text-base focus:outline-none focus:border-blue-500 transition-colors leading-relaxed"
+          className="w-full min-h-[90px] p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] text-[var(--foreground)] font-normal text-base focus:outline-none focus:border-[var(--border)] transition-colors leading-relaxed"
         >
           {text}
         </div>
@@ -147,7 +147,7 @@ export default function HeroDemo() {
 
       {/* Live Action Output */}
       {output && (
-        <div className="mt-4 p-3 rounded-lg bg-blue-500/10 border-l-4 border-blue-500 text-sm text-blue-200 animate-in fade-in duration-150">
+        <div className="mt-4 p-3 rounded-lg bg-[var(--card-hover)] border-l-4 border-[var(--border)] text-sm text-[var(--accent)] animate-in fade-in duration-150">
           {output}
         </div>
       )}

@@ -1,164 +1,89 @@
 "use client";
 
 import Link from "next/link";
-import { Download, Layers, ArrowRight } from "lucide-react";
+import { ChevronRight, BookOpen, Layers, Braces } from "lucide-react";
 import HeroDemo from "@/components/HeroDemo";
 import { useI18n } from "@/i18n/LanguageContext";
 
 export default function Home() {
-  const { t, lang } = useI18n();
-
-  const features = [
-    {
-      title: t("home.f1Title"),
-      desc: t("home.f1Desc"),
-      link: "/guide",
-      linkText: lang === "zh" ? "了解基础功能" : "Learn Basics",
-    },
-    {
-      title: t("home.f2Title"),
-      desc: t("home.f2Desc"),
-      link: "/dev",
-      linkText: lang === "zh" ? "查看轻量架构" : "Architecture",
-    },
-    {
-      title: t("home.f3Title"),
-      desc: t("home.f3Desc"),
-      link: "/extensions",
-      linkText: lang === "zh" ? "浏览扩展中心" : "Browse Extensions",
-    },
-    {
-      title: t("home.f4Title"),
-      desc: t("home.f4Desc"),
-      link: "/download",
-      linkText: lang === "zh" ? "下载安全客户端" : "Download App",
-    },
-    {
-      title: lang === "zh" ? "🎛️ 可视化参数选项 (Options)" : "🎛️ Configurable Options",
-      desc: lang === "zh" 
-        ? "首创在设置界面中直接提供开关、单选下拉、文本输入与密钥凭据调整，随心定制扩展行为。"
-        : "Directly configure switches, dropdowns, text inputs, and secret API keys right in settings.",
-      link: "/dev/options",
-      linkText: lang === "zh" ? "查看选项规范" : "Options Spec",
-    },
-    {
-      title: lang === "zh" ? "🔄 PopClip 扩展无缝转换" : "🔄 PopClip Converter Tool",
-      desc: lang === "zh"
-        ? "提供专门的在线转换工具，一键将旧版 macOS Config.plist 或代码重构为 FlyClip 现代扩展。"
-        : "Dedicated online tool to convert legacy macOS Config.plist and scripts into modern FlyClip extensions.",
-      link: "/dev/migration",
-      linkText: lang === "zh" ? "立即体验转换器" : "Try Converter",
-    },
+  const { lang, getLocalizedHref } = useI18n();
+  const zh = lang === "zh";
+  const destinations = [
+    { href: "/guide", icon: BookOpen, title: zh ? "从一次划词开始" : "Start with a selection", detail: zh ? "设置触发方式，决定哪些应用和网站可以弹出工具条。" : "Choose your trigger and where the toolbar appears." },
+    { href: "/extensions", icon: Layers, title: zh ? "挑选常用动作" : "Choose your actions", detail: zh ? "为工具条添加翻译、搜索和文本处理扩展。" : "Add translation, search, and text tools to your toolbar." },
+    { href: "/dev", icon: Braces, title: zh ? "写一个自己的扩展" : "Build an extension", detail: zh ? "把选中的文字交给脚本，让自己的工作流程也能一键启动。" : "Pass selected text to a script and run your own workflow." },
   ];
-
   return (
-    <div className="relative overflow-hidden">
-      {/* Hero Section */}
-      <section className="pt-16 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Column */}
-          <div className="lg:col-span-6 space-y-6 text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-semibold">
-              <span>✨ FlyClip for Windows</span>
-              <span>·</span>
-              <span>Rust Native · QuickJS</span>
-            </div>
+    <div className="bg-[var(--bg)] text-[var(--ink)]">
+      {/* 1. Apple Editorial Hero & Cinema Window Stage */}
+      <section className="hero-radial mx-auto max-w-6xl px-4 pb-24 pt-20 sm:px-6 sm:pb-32 sm:pt-28 lg:px-8">
+        <div className="mx-auto max-w-4xl text-center"
+        >
+          <h1 className="text-balance text-[38px] font-semibold leading-[1.06] tracking-[-0.035em] text-[var(--ink)] sm:text-[56px] lg:text-[68px]">
+            {lang === "zh" ? "选中文字，常用操作就在手边。" : "Your tools, right beside the text."}
+          </h1>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15]">
-              {t("home.heroTitlePrefix")}<br />
-              <span className="bg-gradient-to-r from-blue-400 via-indigo-300 to-blue-500 bg-clip-text text-transparent">
-                {t("home.heroTitleHighlight")}
-              </span>
-            </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-pretty text-[17px] leading-[1.48] text-[var(--ink-secondary)] sm:text-[21px]">
+            {lang === "zh"
+              ? "在正在使用的 Windows 应用里划选文字，用旁边的工具条复制、搜索或翻译。"
+              : "Select a passage in your Windows app to copy, search, or translate it right where you work."}
+          </p>
 
-            <p className="text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl">
-              {t("home.heroSubtitle")}
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-6">
+            <Link href={getLocalizedHref("/download")} className="inline-flex min-h-11 items-center rounded-full bg-[var(--btn-primary-bg)] px-6 font-medium text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)]">
+              {lang === "zh" ? "下载客户端" : "Download"}
+            </Link>
+            <Link
+              href={getLocalizedHref("/extensions")}
+              className="group inline-flex items-center gap-1 rounded-full px-2 py-1.5 text-[16px] font-medium text-[var(--accent-text)] transition-colors hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+            >
+              <span>{lang === "zh" ? "浏览扩展" : "Extensions"}</span>
+              <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+
+          <p className="mt-7 text-[13px] text-[var(--ink-muted)]">
+            {lang === "zh"
+              ? "Windows · GPL-3.0 开源"
+              : "Windows · GPL-3.0 open source"}
+          </p>
+        </div>
+
+        {/* Floating Cinema Window Showcase (single clean frame, no nested borders) */}
+        <div className="mx-auto mt-16 max-w-5xl sm:mt-20"
+        >
+          <div className="overflow-hidden rounded-[20px] shadow-[var(--stage-shadow)]">
+            <img
+              src="/images/flyclip-settings.webp"
+              alt={lang === "zh" ? "FlyClip 桌面端主界面预览" : "FlyClip desktop application preview"}
+              className="block w-full object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Apple Bento Selection toolbar Grid */}
+      <section className="py-24 sm:py-28">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-[13px] font-semibold tracking-wide text-[var(--ink-muted)]">
+              {lang === "zh" ? "划词工具条" : "Selection toolbar"}
             </p>
-
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Link
-                href="/download"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm sm:text-base shadow-xl shadow-blue-500/25 hover:shadow-blue-500/40 transition-all hover:-translate-y-0.5"
-              >
-                <Download size={18} />
-                <span>{t("home.downloadBtn")}</span>
-              </Link>
-
-              <Link
-                href="/extensions"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#1c1e27] border border-[#2d3142] hover:border-blue-500 text-slate-200 hover:text-white font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5"
-              >
-                <Layers size={18} />
-                <span>{t("home.browseExtensions")}</span>
-              </Link>
-            </div>
-
-            <div className="flex items-center gap-6 pt-4 text-xs text-slate-500">
-              <span className="flex items-center gap-1.5">✓ {lang === "zh" ? "纯净无广告" : "Zero Telemetry"}</span>
-              <span className="flex items-center gap-1.5">✓ {lang === "zh" ? "仅 15MB 内存占用" : "< 15MB RAM"}</span>
-              <span className="flex items-center gap-1.5">✓ {lang === "zh" ? "GPL-3.0 开源协议" : "GPL-3.0 Open Source"}</span>
-            </div>
+            <h2 className="mt-2.5 text-balance text-[32px] font-semibold leading-[1.1] tracking-[-0.028em] text-[var(--ink)] sm:text-[44px]">
+              {lang === "zh" ? "从划词开始，按习惯定制。" : "Make the toolbar yours."}
+            </h2>
           </div>
 
-          {/* Right Column: Interactive Live Demo */}
-          <div className="lg:col-span-6 w-full">
-            <HeroDemo />
-          </div>
-        </div>
-      </section>
-
-      {/* Feature Boxes */}
-      <section className="py-20 bg-[#14161d] border-y border-[#2d3142] px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-16 space-y-2">
-            <span className="text-xs font-bold text-blue-400 uppercase tracking-wider">Features</span>
-            <h2 className="text-3xl font-extrabold text-white">{t("home.featuresTitle")}</h2>
-            <p className="text-slate-400 text-sm sm:text-base">{t("home.featuresSubtitle")}</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map((f, i) => (
-              <div
-                key={i}
-                className="bg-[#1c1e27] border border-[#2d3142] hover:border-blue-500/50 rounded-2xl p-7 flex flex-col justify-between transition-all hover:-translate-y-1 hover:shadow-xl group"
-              >
-                <div>
-                  <h3 className="text-lg font-bold text-white mb-3 group-hover:text-blue-400 transition-colors">{f.title}</h3>
-                  <p className="text-sm text-slate-400 leading-relaxed mb-6">{f.desc}</p>
-                </div>
-                <Link
-                  href={f.link}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors"
-                >
-                  <span>{f.linkText}</span>
-                  <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="rounded-[28px] bg-[var(--surface-well)] p-5 sm:p-10 lg:col-span-7"><HeroDemo /></div>
+            <div className="flex flex-col justify-center gap-6 rounded-[28px] bg-[var(--surface-well)] p-8 sm:p-10 lg:col-span-5">
+              {destinations.map(({ icon: Icon, href, title, detail }) => (
+                <Link key={href} href={getLocalizedHref(href)} className="group flex items-start gap-4">
+                  <Icon size={20} className="mt-1 shrink-0" />
+                  <div><h3 className="font-semibold group-hover:underline">{title}</h3><p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">{detail}</p></div>
                 </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Bottom Banner */}
-      <section className="py-16 bg-[#14161d] border-t border-[#2d3142] text-center px-4">
-        <div className="max-w-3xl mx-auto space-y-5">
-          <h2 className="text-3xl font-extrabold text-white">{t("home.ctaTitle")}</h2>
-          <p className="text-slate-400 text-sm sm:text-base">{t("home.ctaSubtitle")}</p>
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <Link
-              href="/download"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-all shadow-lg shadow-blue-500/25"
-            >
-              <Download size={16} />
-              <span>{t("home.downloadBtn")}</span>
-            </Link>
-            <Link
-              href="/guide"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1c1e27] border border-[#2d3142] text-slate-300 hover:text-white font-semibold text-sm transition-all"
-            >
-              <span>{lang === "zh" ? "查看新手教程" : "Get Started Guide"}</span>
-              <ArrowRight size={15} />
-            </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>

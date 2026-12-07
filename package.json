@@ -6,6 +6,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/sync-extensions.js",
     "build": "next build",
+    "postbuild": "node scripts/static-segments.mjs",
     "sync-ext": "node scripts/sync-extensions.js",
     "start": "next start",
     "lint": "eslint"

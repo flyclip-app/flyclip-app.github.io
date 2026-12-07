@@ -1,18 +1,18 @@
 "use client";
 
 import { useState, useRef, useMemo } from "react";
-import { 
-  RefreshCw, 
-  Upload, 
-  Download, 
-  Copy, 
-  Check, 
-  AlertTriangle, 
-  CheckCircle2, 
-  FileCode, 
-  Sparkles, 
-  Layers, 
-  Terminal, 
+import {
+  RefreshCw,
+  Upload,
+  Download,
+  Copy,
+  Check,
+  AlertTriangle,
+  CheckCircle2,
+  FileCode,
+  Sparkles,
+  Layers,
+  Terminal,
   ArrowRight,
   ExternalLink,
   Code
@@ -34,7 +34,7 @@ interface ConversionReport {
 function parsePlistXml(xmlText: string): any {
   const parser = new DOMParser();
   const xmlDoc = parser.parseFromString(xmlText, "text/xml");
-  
+
   const parseError = xmlDoc.querySelector("parsererror");
   if (parseError) {
     throw new Error("XML plist 解析失败: " + parseError.textContent);
@@ -154,7 +154,7 @@ function objectToYaml(obj: any, indent = 0): string {
   } else if (typeof obj === "object" && obj !== null) {
     for (const [key, value] of Object.entries(obj)) {
       if (value === undefined || value === null) continue;
-      
+
       if (typeof value === "string") {
         if (value.includes("\n")) {
           const lines = value.split("\n").map(l => `${pad}    ${l}`).join("\n");
@@ -242,7 +242,7 @@ export default function PopClipConverter() {
 
     // Convert Actions
     const rawActions = dict["Actions"] || dict["actions"] || (dict["URL"] || dict["url"] || dict["javascript"] || dict["Script"] ? [dict] : []);
-    
+
     if (Array.isArray(rawActions) && rawActions.length > 0) {
       flyclipConfig.actions = rawActions.map((act: any) => {
         const title = act["Title"] || act["title"] || name;
@@ -455,7 +455,7 @@ export default function PopClipConverter() {
       } else if (file.name.endsWith(".popclipextz") || file.name.endsWith(".zip") || file.name.endsWith(".flyclipextz")) {
         const zip = new JSZip();
         const loadedZip = await zip.loadAsync(file);
-        
+
         const accompanyingFiles: { name: string; content: string | Uint8Array }[] = [];
         let foundConfig = false;
         let configContent = "";
@@ -593,13 +593,13 @@ popclip.pasteText();`);
   return (
     <div className="space-y-8">
       {/* Tab Switcher */}
-      <div className="flex border-b border-[#2d3142] gap-6 text-sm font-semibold">
+      <div className="flex border-b border-[var(--border)] gap-6 text-sm font-semibold">
         <button
           onClick={() => setActiveTab("paste")}
           className={`pb-3 flex items-center gap-2 transition-colors border-b-2 ${
             activeTab === "paste"
-              ? "border-blue-500 text-blue-400 font-bold"
-              : "border-transparent text-slate-400 hover:text-slate-200"
+              ? "border-[var(--border)] text-[var(--accent)] font-bold"
+              : "border-transparent text-[var(--secondary)] hover:text-[var(--foreground)]"
           }`}
         >
           <Code size={16} />
@@ -609,8 +609,8 @@ popclip.pasteText();`);
           onClick={() => setActiveTab("upload")}
           className={`pb-3 flex items-center gap-2 transition-colors border-b-2 ${
             activeTab === "upload"
-              ? "border-blue-500 text-blue-400 font-bold"
-              : "border-transparent text-slate-400 hover:text-slate-200"
+              ? "border-[var(--border)] text-[var(--accent)] font-bold"
+              : "border-transparent text-[var(--secondary)] hover:text-[var(--foreground)]"
           }`}
         >
           <Upload size={16} />
@@ -621,12 +621,12 @@ popclip.pasteText();`);
       {/* Mode A: Paste Text */}
       {activeTab === "paste" && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="flex items-center justify-between text-xs text-[var(--secondary)]">
             <span>{t("converter.pastePrompt")}</span>
             <div className="flex gap-2">
               <button
                 onClick={() => loadExample("plist")}
-                className="text-blue-400 hover:underline"
+                className="text-[var(--accent)] hover:underline"
               >
                 {t("converter.loadPlistSample")}
               </button>
@@ -645,13 +645,13 @@ popclip.pasteText();`);
             onChange={(e) => setInputText(e.target.value)}
             rows={10}
             placeholder={t("converter.placeholder")}
-            className="w-full p-4 rounded-xl bg-[#14161d] border border-[#2d3142] font-mono text-xs text-slate-200 focus:outline-none focus:border-blue-500 transition-colors leading-relaxed"
+            className="w-full p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--border)] transition-colors leading-relaxed"
           />
 
           <button
             onClick={handleConvertText}
             disabled={isConverting}
-            className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20"
+            className="w-full py-3 rounded-xl bg-[var(--action)] hover:bg-[var(--action-hover)] disabled:opacity-50 text-[var(--action-text)] font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-lg "
           >
             <RefreshCw size={16} className={isConverting ? "animate-spin" : ""} />
             <span>{isConverting ? t("converter.converting") : t("converter.convertBtn")}</span>
@@ -664,14 +664,14 @@ popclip.pasteText();`);
         <div className="space-y-4">
           <div
             onClick={() => fileInputRef.current?.click()}
-            className="p-10 rounded-2xl border-2 border-dashed border-[#2d3142] hover:border-blue-500 bg-[#14161d]/50 hover:bg-[#14161d] transition-all cursor-pointer text-center space-y-3"
+            className="p-10 rounded-2xl border-2 border-dashed border-[var(--border)] hover:border-[var(--border)] bg-[var(--well)]/50 hover:bg-[var(--well)] transition-all cursor-pointer text-center space-y-3"
           >
-            <div className="w-12 h-12 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-full bg-[var(--card-hover)] text-[var(--accent)] flex items-center justify-center mx-auto">
               <Upload size={24} />
             </div>
             <div>
-              <div className="font-bold text-white text-sm">{t("converter.uploadDrop")}</div>
-              <div className="text-xs text-slate-400 mt-1">{t("converter.uploadHelp")}</div>
+              <div className="font-bold text-[var(--foreground)] text-sm">{t("converter.uploadDrop")}</div>
+              <div className="text-xs text-[var(--secondary)] mt-1">{t("converter.uploadHelp")}</div>
             </div>
             <input
               ref={fileInputRef}
@@ -694,9 +694,9 @@ popclip.pasteText();`);
 
       {/* Report & Converted Output */}
       {report && (
-        <div className="space-y-6 pt-4 border-t border-[#2d3142]">
+        <div className="space-y-6 pt-4 border-t border-[var(--border)]">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-bold text-white flex items-center gap-2">
+            <h3 className="text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
               <CheckCircle2 className="text-emerald-400" size={20} />
               <span>{t("converter.reportTitle")} ({report.name})</span>
             </h3>
@@ -739,20 +739,20 @@ popclip.pasteText();`);
           {/* Converted YAML Preview */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+              <span className="text-xs font-bold text-[var(--secondary)] uppercase tracking-wider">
                 {t("converter.yamlTitle")}
               </span>
               <div className="flex gap-2">
                 <button
                   onClick={handleCopyYaml}
-                  className="px-3 py-1.5 rounded-lg bg-[#1c1e27] hover:bg-[#252834] border border-[#2d3142] text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition-colors"
+                  className="px-3 py-1.5 rounded-lg bg-[var(--card)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] flex items-center gap-1.5 transition-colors"
                 >
                   {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
                   <span>{copied ? t("converter.copied") : t("converter.copyYaml")}</span>
                 </button>
                 <button
                   onClick={handleDownloadFlyclipExtz}
-                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white flex items-center gap-1.5 transition-colors shadow-sm shadow-emerald-500/20"
+                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-[var(--foreground)] flex items-center gap-1.5 transition-colors shadow-sm shadow-emerald-500/20"
                 >
                   <Download size={14} />
                   <span>{t("converter.downloadExtz")}</span>
@@ -760,19 +760,19 @@ popclip.pasteText();`);
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#14161d] border border-[#2d3142] font-mono text-xs text-blue-200 overflow-x-auto">
+            <div className="p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--accent)] overflow-x-auto">
               <pre>{report.yamlOutput}</pre>
             </div>
           </div>
 
           {/* Actions & Next Steps */}
-          <div className="p-4 rounded-xl bg-[#1c1e27] border border-[#2d3142] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-            <div className="text-slate-300">
+          <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <div className="text-[var(--secondary)]">
               💡 <strong>{lang === "zh" ? "安装方式：" : "Installation: "}</strong>{t("converter.installGuide")}
             </div>
             <a
               href={`flyclip://install-extension?name=${encodeURIComponent(report.name)}&data=${encodeURIComponent(report.yamlOutput)}`}
-              className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold transition-colors"
+              className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-bold transition-colors"
             >
               <span>{t("converter.oneClickInstall")}</span>
               <ExternalLink size={14} />

@@ -9,19 +9,19 @@ export default function DevVariablesPage() {
 
   if (lang === "en") {
     return (
-      <div className="space-y-8 text-slate-300 leading-relaxed text-sm sm:text-base">
+      <div className="space-y-8 text-[var(--secondary)] leading-relaxed text-sm sm:text-base">
         <div>
-          <div className="text-xs font-bold text-blue-400 uppercase tracking-wider mb-2">Developer Reference / Variables</div>
-          <h1 className="text-3xl font-extrabold text-white mb-3">Variables & Placeholders</h1>
-          <p className="text-slate-400">
+          <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">Developer Reference / Variables</div>
+          <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">Variables & Placeholders</h1>
+          <p className="text-[var(--secondary)]">
             FlyClip provides standard template placeholders and environment variables for URL templates and scripts.
           </p>
         </div>
 
         <div className="space-y-6">
-          <div className="p-5 rounded-xl bg-[#1c1e27] border border-[#2d3142] space-y-3">
-            <h3 className="font-bold text-white text-base text-blue-400">URL Template Placeholders</h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300">
+          <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <h3 className="font-bold text-[var(--foreground)] text-base text-[var(--accent)]">URL Template Placeholders</h3>
+            <ul className="space-y-2 text-xs sm:text-sm text-[var(--secondary)]">
               <li>
                 <code>***</code>, <code>{`{query}`}</code>, or <code>{`{flyclip text}`}</code> / <code>{`{flyclip query}`}</code>: Currently selected text (automatically trimmed and URL percent-encoded).
               </li>
@@ -34,9 +34,9 @@ export default function DevVariablesPage() {
             </ul>
           </div>
 
-          <div className="p-5 rounded-xl bg-[#1c1e27] border border-[#2d3142] space-y-3">
-            <h3 className="font-bold text-white text-base text-purple-400">PowerShell Environment Variables</h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300">
+          <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <h3 className="font-bold text-[var(--foreground)] text-base text-purple-400">PowerShell Environment Variables</h3>
+            <ul className="space-y-2 text-xs sm:text-sm text-[var(--secondary)]">
               <li>
                 <code>$env:FLYCLIP_TEXT</code>: Raw selected text.
               </li>
@@ -47,12 +47,12 @@ export default function DevVariablesPage() {
           </div>
         </div>
 
-        <div className="pt-6 border-t border-[#2d3142] flex justify-between items-center text-xs">
-          <Link href="/dev/js-api" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1c1e27] border border-[#2d3142] text-slate-300 hover:text-white font-semibold transition-colors">
+        <div className="pt-6 border-t border-[var(--border)] flex justify-between items-center text-xs">
+          <Link href="/dev/js-api" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary)] hover:text-[var(--foreground)] font-semibold transition-colors">
             <ArrowLeft size={14} />
             <span>Prev: JavaScript API</span>
           </Link>
-          <Link href="/dev/migration" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold transition-colors">
+          <Link href="/dev/migration" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
             <span>Next: PopClip Migration</span>
             <ArrowRight size={14} />
           </Link>
@@ -62,19 +62,19 @@ export default function DevVariablesPage() {
   }
 
   return (
-    <div className="space-y-8 text-slate-300 leading-relaxed text-sm sm:text-base">
+    <div className="space-y-8 text-[var(--secondary)] leading-relaxed text-sm sm:text-base">
       <div>
-        <div className="text-xs font-bold text-blue-400 uppercase tracking-wider mb-2">Developer Reference / Variables</div>
-        <h1 className="text-3xl font-extrabold text-white mb-3">占位符与环境变量规范</h1>
-        <p className="text-slate-400">
+        <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">Developer Reference / Variables</div>
+        <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">占位符与环境变量规范</h1>
+        <p className="text-[var(--secondary)]">
           FlyClip 在执行 URL 打开与脚本时，提供了统一的参数注入与模板占位符机制。
         </p>
       </div>
 
       <div className="space-y-6">
-        <div className="p-5 rounded-xl bg-[#1c1e27] border border-[#2d3142] space-y-3">
-          <h3 className="font-bold text-white text-base text-blue-400">URL 模板占位符</h3>
-          <ul className="space-y-2 text-xs sm:text-sm text-slate-300">
+        <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <h3 className="font-bold text-[var(--foreground)] text-base text-[var(--accent)]">URL 模板占位符</h3>
+          <ul className="space-y-2 text-xs sm:text-sm text-[var(--secondary)]">
             <li>
               <code>***</code>、<code>{`{query}`}</code> 或 <code>{`{flyclip text}`}</code> / <code>{`{flyclip query}`}</code>：选中的文本内容（自动去除首尾空白并进行标准 URL Percent-Encoding 编码）。
             </li>
@@ -87,9 +87,9 @@ export default function DevVariablesPage() {
           </ul>
         </div>
 
-        <div className="p-5 rounded-xl bg-[#1c1e27] border border-[#2d3142] space-y-3">
-          <h3 className="font-bold text-white text-base text-purple-400">PowerShell 环境变量</h3>
-          <ul className="space-y-2 text-xs sm:text-sm text-slate-300">
+        <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <h3 className="font-bold text-[var(--foreground)] text-base text-purple-400">PowerShell 环境变量</h3>
+          <ul className="space-y-2 text-xs sm:text-sm text-[var(--secondary)]">
             <li>
               <code>$env:FLYCLIP_TEXT</code>：用户选中的原始文本。
             </li>
@@ -100,12 +100,12 @@ export default function DevVariablesPage() {
         </div>
       </div>
 
-      <div className="pt-6 border-t border-[#2d3142] flex justify-between items-center text-xs">
-        <Link href="/dev/js-api" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1c1e27] border border-[#2d3142] text-slate-300 hover:text-white font-semibold transition-colors">
+      <div className="pt-6 border-t border-[var(--border)] flex justify-between items-center text-xs">
+        <Link href="/dev/js-api" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary)] hover:text-[var(--foreground)] font-semibold transition-colors">
           <ArrowLeft size={14} />
           <span>上一页：JavaScript API</span>
         </Link>
-        <Link href="/dev/migration" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold transition-colors">
+        <Link href="/dev/migration" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
           <span>下一步：PopClip 迁移指南</span>
           <ArrowRight size={14} />
         </Link>

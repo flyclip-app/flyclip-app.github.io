@@ -101,10 +101,10 @@ export default function ExtensionsPage() {
     <div className="py-10 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
       {/* Top Header */}
       <div className="mb-6 space-y-1">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-[var(--foreground)] tracking-tight">
           {lang === "zh" ? "FlyClip 官方扩展目录" : "FlyClip Extensions Directory"}
         </h1>
-        <p className="text-slate-400 text-sm">
+        <p className="text-[var(--secondary)] text-sm">
           {lang === "zh"
             ? "即时划词快捷动作，点击扩展名称查看详情与参数，支持一键安装。"
             : "Instant text actions for Windows. Click extension name to view details & options."}
@@ -112,10 +112,10 @@ export default function ExtensionsPage() {
       </div>
 
       {/* Control Box: Search on Top, Category Chips + Arrange on Bottom */}
-      <div className="p-3.5 sm:p-4 rounded-xl bg-[#14161d] border border-[#2d3142] shadow-lg mb-6 space-y-3">
+      <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] shadow-lg mb-6 space-y-3">
         {/* Search Bar */}
         <div className="relative w-full">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" size={16} />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--secondary)]" size={16} />
           <input
             type="text"
             placeholder={
@@ -125,12 +125,12 @@ export default function ExtensionsPage() {
             }
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-9 py-2 rounded-lg bg-[#1c1e27] border border-[#2d3142] text-sm text-slate-100 focus:outline-none focus:border-blue-500 transition-colors placeholder:text-slate-500"
+            className="w-full pl-10 pr-9 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--border)] transition-colors placeholder:text-[var(--secondary)]"
           />
           {search && (
             <button
               onClick={() => setSearch("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--secondary)] hover:text-[var(--foreground)]"
             >
               <X size={15} />
             </button>
@@ -138,11 +138,11 @@ export default function ExtensionsPage() {
         </div>
 
         {/* Category Filter Chips & Arrange Mode Controls */}
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pt-1 border-t border-[#2d3142]/60">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pt-1 border-t border-[var(--border)]/60">
           {/* Category Chips (TextGo / PopClip style) */}
           <div className="flex items-center gap-1.5 flex-wrap">
-            <div className="flex items-center gap-1 text-xs text-slate-400 mr-1 flex-shrink-0">
-              <Filter size={13} className="text-blue-400" />
+            <div className="flex items-center gap-1 text-xs text-[var(--secondary)] mr-1 flex-shrink-0">
+              <Filter size={13} className="text-[var(--accent)]" />
               <span>{lang === "zh" ? "分类:" : "Category:"}</span>
             </div>
 
@@ -151,8 +151,8 @@ export default function ExtensionsPage() {
               onClick={() => setSelectedCategory("all")}
               className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
                 selectedCategory === "all"
-                  ? "bg-blue-600 text-white font-semibold shadow-sm"
-                  : "bg-[#1c1e27] text-slate-400 hover:text-white hover:bg-[#252836] border border-[#2d3142]"
+                  ? "bg-[var(--action)] text-[var(--action-text)] font-semibold shadow-sm"
+                  : "bg-[var(--card)] text-[var(--secondary)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] border border-[var(--border)]"
               }`}
             >
               {lang === "zh" ? "全部" : "All"}
@@ -166,8 +166,8 @@ export default function ExtensionsPage() {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all flex items-center gap-1 cursor-pointer ${
                   selectedCategory === cat.id
-                    ? "bg-blue-600 text-white font-semibold shadow-sm"
-                    : "bg-[#1c1e27] text-slate-400 hover:text-white hover:bg-[#252836] border border-[#2d3142]"
+                    ? "bg-[var(--action)] text-[var(--action-text)] font-semibold shadow-sm"
+                    : "bg-[var(--card)] text-[var(--secondary)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] border border-[var(--border)]"
                 }`}
               >
                 <span>{cat.icon}</span>
@@ -179,16 +179,16 @@ export default function ExtensionsPage() {
 
           {/* Arrange Toggle Buttons */}
           <div className="flex items-center gap-1.5 flex-shrink-0 self-start lg:self-auto">
-            <span className="text-xs text-slate-400 mr-0.5">
+            <span className="text-xs text-[var(--secondary)] mr-0.5">
               {lang === "zh" ? "排列:" : "Sort:"}
             </span>
-            <div className="inline-flex p-0.5 rounded-lg bg-[#1c1e27] border border-[#2d3142]">
+            <div className="inline-flex p-0.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
               <button
                 onClick={() => setArrange("categories")}
                 className={`px-2.5 py-0.5 rounded-md text-xs font-medium transition-all ${
                   arrange === "categories"
-                    ? "bg-blue-600 text-white font-semibold shadow-sm"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-[var(--action)] text-[var(--action-text)] font-semibold shadow-sm"
+                    : "text-[var(--secondary)] hover:text-[var(--foreground)]"
                 }`}
               >
                 {lang === "zh" ? "分类" : "Categories"}
@@ -197,8 +197,8 @@ export default function ExtensionsPage() {
                 onClick={() => setArrange("alpha")}
                 className={`px-2.5 py-0.5 rounded-md text-xs font-medium transition-all ${
                   arrange === "alpha"
-                    ? "bg-blue-600 text-white font-semibold shadow-sm"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-[var(--action)] text-[var(--action-text)] font-semibold shadow-sm"
+                    : "text-[var(--secondary)] hover:text-[var(--foreground)]"
                 }`}
               >
                 {lang === "zh" ? "A–Z" : "A–Z"}
@@ -207,8 +207,8 @@ export default function ExtensionsPage() {
                 onClick={() => setArrange("newest")}
                 className={`px-2.5 py-0.5 rounded-md text-xs font-medium transition-all ${
                   arrange === "newest"
-                    ? "bg-blue-600 text-white font-semibold shadow-sm"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-[var(--action)] text-[var(--action-text)] font-semibold shadow-sm"
+                    : "text-[var(--secondary)] hover:text-[var(--foreground)]"
                 }`}
               >
                 {lang === "zh" ? "最新" : "New"}
@@ -219,7 +219,7 @@ export default function ExtensionsPage() {
       </div>
 
       {/* Info Counter */}
-      <div className="flex items-center justify-between text-xs text-slate-500 mb-5 px-1">
+      <div className="flex items-center justify-between text-xs text-[var(--secondary)] mb-5 px-1">
         <span>
           {lang === "zh"
             ? `显示 ${filtered.length} 个扩展（总计 ${EXTENSIONS_DATA.length} 款）`
@@ -231,7 +231,7 @@ export default function ExtensionsPage() {
               setSearch("");
               setSelectedCategory("all");
             }}
-            className="text-blue-400 hover:underline text-xs"
+            className="text-[var(--accent)] hover:underline text-xs"
           >
             {lang === "zh" ? "重置所有筛选" : "Reset filters"}
           </button>
@@ -245,17 +245,17 @@ export default function ExtensionsPage() {
           {arrange === "categories" &&
             categorizedGroups.map((group) => (
               <section key={group.meta.id} className="space-y-2">
-                <div className="flex items-center gap-2 pb-1.5 border-b border-[#2d3142]">
+                <div className="flex items-center gap-2 pb-1.5 border-b border-[var(--border)]">
                   <span className="text-base">{group.meta.icon}</span>
-                  <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
+                  <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] tracking-tight">
                     {lang === "zh" ? group.meta.titleZh : group.meta.titleEn}
                   </h2>
-                  <span className="text-xs px-2 py-0.5 rounded-full bg-[#14161d] border border-[#2d3142] text-slate-400 font-mono">
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--well)] border border-[var(--border)] text-[var(--secondary)] font-mono">
                     {group.items.length}
                   </span>
                 </div>
 
-                <div className="flex flex-col space-y-1 divide-y divide-[#2d3142]/30">
+                <div className="flex flex-col space-y-1 divide-y divide-[var(--border)]/30">
                   {group.items.map((ext) => (
                     <DirectoryEntry key={ext.id} extension={ext} onOpenModal={handleOpenModal} />
                   ))}
@@ -267,14 +267,14 @@ export default function ExtensionsPage() {
           {arrange === "alpha" &&
             alphaGroups.map((group) => (
               <section key={group.letter} className="space-y-2">
-                <div className="flex items-center gap-2 pb-1.5 border-b border-[#2d3142]">
-                  <span className="w-6 h-6 rounded-md bg-blue-600/15 border border-blue-500/30 text-blue-400 font-black text-xs flex items-center justify-center">
+                <div className="flex items-center gap-2 pb-1.5 border-b border-[var(--border)]">
+                  <span className="w-6 h-6 rounded-md bg-[var(--card-hover)] border border-[var(--border)] text-[var(--accent)] font-black text-xs flex items-center justify-center">
                     {group.letter}
                   </span>
-                  <span className="text-xs text-slate-500 font-mono">({group.items.length})</span>
+                  <span className="text-xs text-[var(--secondary)] font-mono">({group.items.length})</span>
                 </div>
 
-                <div className="flex flex-col space-y-1 divide-y divide-[#2d3142]/30">
+                <div className="flex flex-col space-y-1 divide-y divide-[var(--border)]/30">
                   {group.items.map((ext) => (
                     <DirectoryEntry key={ext.id} extension={ext} onOpenModal={handleOpenModal} />
                   ))}
@@ -285,7 +285,7 @@ export default function ExtensionsPage() {
           {/* Mode 3: Newest Mode */}
           {arrange === "newest" && (
             <section className="space-y-2">
-              <div className="flex flex-col space-y-1 divide-y divide-[#2d3142]/30">
+              <div className="flex flex-col space-y-1 divide-y divide-[var(--border)]/30">
                 {newestList.map((ext) => (
                   <DirectoryEntry key={ext.id} extension={ext} onOpenModal={handleOpenModal} />
                 ))}
@@ -295,12 +295,12 @@ export default function ExtensionsPage() {
         </div>
       ) : (
         /* Empty Search State */
-        <div className="text-center py-16 bg-[#14161d] border border-[#2d3142] rounded-xl p-8">
-          <Sparkles className="w-8 h-8 text-slate-500 mx-auto mb-2" />
-          <h3 className="text-base font-bold text-white mb-1">
+        <div className="text-center py-16 bg-[var(--well)] border border-[var(--border)] rounded-xl p-8">
+          <Sparkles className="w-8 h-8 text-[var(--secondary)] mx-auto mb-2" />
+          <h3 className="text-base font-bold text-[var(--foreground)] mb-1">
             {lang === "zh" ? "没有找到匹配的扩展" : "No matching extensions"}
           </h3>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[var(--secondary)]">
             {lang === "zh" ? "尝试更换搜索词或重置分类筛选" : "Try another keyword or reset category filter"}
           </p>
         </div>

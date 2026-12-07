@@ -46,93 +46,93 @@ export default function DevAiSkillPage() {
 
   if (lang === "en") {
     return (
-      <div className="space-y-8 text-slate-300 leading-relaxed text-sm sm:text-base">
+      <div className="space-y-8 text-[var(--secondary)] leading-relaxed text-sm sm:text-base">
         <div>
-          <div className="text-xs font-bold text-blue-400 uppercase tracking-wider mb-2">Developer Reference / AI Skill</div>
-          <h1 className="text-3xl font-extrabold text-white mb-3 flex items-center gap-3">
-            <Bot className="text-blue-400" size={32} />
+          <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">Developer Reference / AI Skill</div>
+          <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3 flex items-center gap-3">
+            <Bot className="text-[var(--accent)]" size={32} />
             <span>AI Extension Developer Skill</span>
           </h1>
-          <p className="text-slate-400">
+          <p className="text-[var(--secondary)]">
             Supercharge your AI assistants (Cursor, Claude, ChatGPT, Antigravity, Cline, Copilot) with the official FlyClip Extension Skill to design, build, and debug extensions in seconds.
           </p>
         </div>
 
         {/* Skill URL Card */}
-        <div className="p-5 rounded-2xl bg-gradient-to-br from-blue-900/30 to-[#1c1e27] border border-blue-500/30 space-y-4">
+        <div className="p-5 rounded-2xl bg-gradient-to-br from-[var(--card-hover)] to-[var(--card)] border border-[var(--border)] space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div className="text-xs font-semibold text-blue-400 uppercase">Official AI Skill File</div>
-              <div className="text-base font-bold text-white">SKILL.md (Direct Raw Link)</div>
+              <div className="text-xs font-semibold text-[var(--accent)] uppercase">Official AI Skill File</div>
+              <div className="text-base font-bold text-[var(--foreground)]">SKILL.md (Direct Raw Link)</div>
             </div>
             <div className="flex items-center gap-2">
               <a
                 href="https://github.com/flyclip-app/flyclip-extensions/blob/main/SKILL.md"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#14161d] hover:bg-[#202330] border border-[#2d3142] text-xs text-slate-300 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] hover:bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"
               >
                 <span>View on GitHub</span>
                 <ExternalLink size={12} />
               </a>
               <button
                 onClick={() => copyToClipboard(rawSkillUrl, "url")}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-xs font-semibold text-[var(--action-text)] transition-colors"
               >
                 {copiedUrl ? <Check size={14} /> : <Copy size={14} />}
                 <span>{copiedUrl ? "Copied URL!" : "Copy Skill URL"}</span>
               </button>
             </div>
           </div>
-          <div className="p-2.5 rounded-lg bg-[#14161d] border border-[#2d3142] font-mono text-xs text-blue-300 break-all select-all">
+          <div className="p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--accent)] break-all select-all">
             {rawSkillUrl}
           </div>
         </div>
 
         {/* Setup Instructions */}
         <div className="space-y-4">
-          <h2 className="text-xl font-bold text-white border-b border-[#2d3142] pb-2 flex items-center gap-2">
-            <Wrench className="text-blue-400" size={20} />
+          <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
+            <Wrench className="text-[var(--accent)]" size={20} />
             <span>How to Load the Skill in Your AI Tool</span>
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl bg-[#1c1e27] border border-[#2d3142] space-y-2">
-              <div className="text-sm font-bold text-white flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-blue-400" />
+            <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+              <div className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[var(--action)]" />
                 <span>Cursor / Windsurf / Copilot</span>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[var(--secondary)]">
                 Add <code>SKILL.md</code> to your project root or paste its content into <code>.cursorrules</code>. You can also mention <code>@SKILL.md</code> directly in Composer chat.
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#1c1e27] border border-[#2d3142] space-y-2">
-              <div className="text-sm font-bold text-white flex items-center gap-2">
+            <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+              <div className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-purple-400" />
                 <span>Claude / ChatGPT / Claude Code</span>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[var(--secondary)]">
                 Upload <code>SKILL.md</code> to Project Knowledge in Claude, add to Custom Instructions in ChatGPT, or pass via <code>claude --skill</code>.
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#1c1e27] border border-[#2d3142] space-y-2">
-              <div className="text-sm font-bold text-white flex items-center gap-2">
+            <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+              <div className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-400" />
                 <span>Antigravity / Cline / Roo Code</span>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[var(--secondary)]">
                 Place the skill in your local <code>.skills/</code> directory or prompt the assistant with the raw URL to automatically activate the FlyClip developer persona.
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#1c1e27] border border-[#2d3142] space-y-2">
-              <div className="text-sm font-bold text-white flex items-center gap-2">
+            <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+              <div className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-amber-400" />
                 <span>Instant Installation in FlyClip</span>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[var(--secondary)]">
                 Once the AI outputs a <code># flyclip</code> snippet, copy the text and highlight it on screen. FlyClip will automatically show the &ldquo;Install Extension&rdquo; action bar!
               </p>
             </div>
@@ -141,25 +141,25 @@ export default function DevAiSkillPage() {
 
         {/* Sample Prompts */}
         <div className="space-y-4">
-          <h2 className="text-xl font-bold text-white border-b border-[#2d3142] pb-2 flex items-center gap-2">
-            <Sparkles className="text-blue-400" size={20} />
+          <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
+            <Sparkles className="text-[var(--accent)]" size={20} />
             <span>Ready-to-Use Prompts for AI</span>
           </h2>
 
           <div className="space-y-3">
             {samplePrompts.map((item, idx) => (
-              <div key={idx} className="p-4 rounded-xl bg-[#14161d] border border-[#2d3142] space-y-2">
+              <div key={idx} className="p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-blue-400">{item.title}</span>
+                  <span className="text-xs font-bold text-[var(--accent)]">{item.title}</span>
                   <button
                     onClick={() => copyToClipboard(item.prompt, idx)}
-                    className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1 text-xs text-[var(--secondary)] hover:text-[var(--foreground)] transition-colors"
                   >
                     {copiedPrompt === idx ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
                     <span>{copiedPrompt === idx ? "Copied" : "Copy Prompt"}</span>
                   </button>
                 </div>
-                <p className="text-xs text-slate-300 italic font-mono bg-[#1c1e27] p-2.5 rounded-lg border border-[#2d3142]/60">
+                <p className="text-xs text-[var(--secondary)] italic font-mono bg-[var(--card)] p-2.5 rounded-lg border border-[var(--border)]/60">
                   &ldquo;{item.prompt}&rdquo;
                 </p>
               </div>
@@ -168,12 +168,12 @@ export default function DevAiSkillPage() {
         </div>
 
         {/* Bottom Nav */}
-        <div className="pt-6 border-t border-[#2d3142] flex justify-between items-center text-xs">
-          <Link href="/dev/migration" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1c1e27] border border-[#2d3142] text-slate-300 hover:text-white font-semibold transition-colors">
+        <div className="pt-6 border-t border-[var(--border)] flex justify-between items-center text-xs">
+          <Link href="/dev/migration" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary)] hover:text-[var(--foreground)] font-semibold transition-colors">
             <ArrowLeft size={14} />
             <span>Prev: PopClip Converter Tool</span>
           </Link>
-          <Link href="/dev/generator" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold transition-colors">
+          <Link href="/dev/generator" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
             <span>Next: Live Extension Generator</span>
             <ArrowRight size={14} />
           </Link>
@@ -183,93 +183,93 @@ export default function DevAiSkillPage() {
   }
 
   return (
-    <div className="space-y-8 text-slate-300 leading-relaxed text-sm sm:text-base">
+    <div className="space-y-8 text-[var(--secondary)] leading-relaxed text-sm sm:text-base">
       <div>
-        <div className="text-xs font-bold text-blue-400 uppercase tracking-wider mb-2">开发者参考 / AI 辅助开发</div>
-        <h1 className="text-3xl font-extrabold text-white mb-3 flex items-center gap-3">
-          <Bot className="text-blue-400" size={32} />
+        <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">开发者参考 / AI 辅助开发</div>
+        <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3 flex items-center gap-3">
+          <Bot className="text-[var(--accent)]" size={32} />
           <span>AI 扩展开发 Skill 指南</span>
         </h1>
-        <p className="text-slate-400">
+        <p className="text-[var(--secondary)]">
           通过官方专为大模型定制的 <strong>FlyClip Extension Developer Skill</strong>，将你的 AI 编码助手（Cursor、Claude、ChatGPT、Antigravity、Cline、Copilot 等）武装为 FlyClip 扩展开发专家，一句话生成、调试与转换任意扩展！
         </p>
       </div>
 
       {/* Skill URL Card */}
-      <div className="p-5 rounded-2xl bg-gradient-to-br from-blue-900/30 to-[#1c1e27] border border-blue-500/30 space-y-4">
+      <div className="p-5 rounded-2xl bg-gradient-to-br from-[var(--card-hover)] to-[var(--card)] border border-[var(--border)] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="text-xs font-semibold text-blue-400 uppercase">官方 AI Skill 规则文件</div>
-            <div className="text-base font-bold text-white">SKILL.md (直接 Raw 在线引用链接)</div>
+            <div className="text-xs font-semibold text-[var(--accent)] uppercase">官方 AI Skill 规则文件</div>
+            <div className="text-base font-bold text-[var(--foreground)]">SKILL.md (直接 Raw 在线引用链接)</div>
           </div>
           <div className="flex items-center gap-2">
             <a
               href="https://github.com/flyclip-app/flyclip-extensions/blob/main/SKILL.md"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#14161d] hover:bg-[#202330] border border-[#2d3142] text-xs text-slate-300 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--well)] hover:bg-[var(--well)] border border-[var(--border)] text-xs text-[var(--secondary)] transition-colors"
             >
               <span>在 GitHub 查看</span>
               <ExternalLink size={12} />
             </a>
             <button
               onClick={() => copyToClipboard(rawSkillUrl, "url")}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-xs font-semibold text-[var(--action-text)] transition-colors"
             >
               {copiedUrl ? <Check size={14} /> : <Copy size={14} />}
               <span>{copiedUrl ? "已复制链接！" : "复制 Skill 在线链接"}</span>
             </button>
           </div>
         </div>
-        <div className="p-2.5 rounded-lg bg-[#14161d] border border-[#2d3142] font-mono text-xs text-blue-300 break-all select-all">
+        <div className="p-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] font-mono text-xs text-[var(--accent)] break-all select-all">
           {rawSkillUrl}
         </div>
       </div>
 
       {/* Setup Instructions */}
       <div className="space-y-4">
-        <h2 className="text-xl font-bold text-white border-b border-[#2d3142] pb-2 flex items-center gap-2">
-          <Wrench className="text-blue-400" size={20} />
+        <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
+          <Wrench className="text-[var(--accent)]" size={20} />
           <span>如何在各大 AI 工具中加载该 Skill？</span>
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-4 rounded-xl bg-[#1c1e27] border border-[#2d3142] space-y-2">
-            <div className="text-sm font-bold text-white flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-blue-400" />
+          <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+            <div className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[var(--action)]" />
               <span>Cursor / Windsurf / Copilot</span>
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[var(--secondary)]">
               将 <code>SKILL.md</code> 放入项目根目录，或在 <code>.cursorrules</code> 中引用该规范。在 Composer 对话中输入 <code>@SKILL.md</code> 即可激活扩展生成能力。
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#1c1e27] border border-[#2d3142] space-y-2">
-            <div className="text-sm font-bold text-white flex items-center gap-2">
+          <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+            <div className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-purple-400" />
               <span>Claude / ChatGPT / Claude Code</span>
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[var(--secondary)]">
               在 Claude Projects 中上传 <code>SKILL.md</code> 作为项目知识库，或在 ChatGPT 自定义指令中贴入，AI 即可精准遵循 FlyClip API 规范。
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#1c1e27] border border-[#2d3142] space-y-2">
-            <div className="text-sm font-bold text-white flex items-center gap-2">
+          <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+            <div className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
               <span>Antigravity / Cline / Roo Code</span>
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[var(--secondary)]">
               将文件放入 <code>.skills/</code> 目录，或向 Agent 发送上述 Raw URL，Agent 会自动学习并执行扩展创建与验证。
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#1c1e27] border border-[#2d3142] space-y-2">
-            <div className="text-sm font-bold text-white flex items-center gap-2">
+          <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+            <div className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-amber-400" />
               <span>FlyClip 一键复制安装</span>
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[var(--secondary)]">
               AI 输出 <code># flyclip</code> 代码段后，直接在屏幕上选中该 YAML 文本，FlyClip 会自动识别并弹出「安装扩展」气泡，点击即可瞬间安装生效！
             </p>
           </div>
@@ -278,25 +278,25 @@ export default function DevAiSkillPage() {
 
       {/* Sample Prompts */}
       <div className="space-y-4">
-        <h2 className="text-xl font-bold text-white border-b border-[#2d3142] pb-2 flex items-center gap-2">
-          <Sparkles className="text-blue-400" size={20} />
+        <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
+          <Sparkles className="text-[var(--accent)]" size={20} />
           <span>可以直接发给 AI 的常用 Prompt 范例</span>
         </h2>
 
         <div className="space-y-3">
           {samplePrompts.map((item, idx) => (
-            <div key={idx} className="p-4 rounded-xl bg-[#14161d] border border-[#2d3142] space-y-2">
+            <div key={idx} className="p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-blue-400">{item.title}</span>
+                <span className="text-xs font-bold text-[var(--accent)]">{item.title}</span>
                 <button
                   onClick={() => copyToClipboard(item.prompt, idx)}
-                  className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1 text-xs text-[var(--secondary)] hover:text-[var(--foreground)] transition-colors"
                 >
                   {copiedPrompt === idx ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
                   <span>{copiedPrompt === idx ? "已复制" : "复制 Prompt"}</span>
                 </button>
               </div>
-              <p className="text-xs text-slate-300 italic font-mono bg-[#1c1e27] p-2.5 rounded-lg border border-[#2d3142]/60">
+              <p className="text-xs text-[var(--secondary)] italic font-mono bg-[var(--card)] p-2.5 rounded-lg border border-[var(--border)]/60">
                 &ldquo;{item.prompt}&rdquo;
               </p>
             </div>
@@ -305,12 +305,12 @@ export default function DevAiSkillPage() {
       </div>
 
       {/* Bottom Nav */}
-      <div className="pt-6 border-t border-[#2d3142] flex justify-between items-center text-xs">
-        <Link href="/dev/migration" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1c1e27] border border-[#2d3142] text-slate-300 hover:text-white font-semibold transition-colors">
+      <div className="pt-6 border-t border-[var(--border)] flex justify-between items-center text-xs">
+        <Link href="/dev/migration" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary)] hover:text-[var(--foreground)] font-semibold transition-colors">
           <ArrowLeft size={14} />
           <span>上一页: PopClip 扩展转换器</span>
         </Link>
-        <Link href="/dev/generator" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold transition-colors">
+        <Link href="/dev/generator" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold transition-colors">
           <span>下一页: 在线扩展生成器</span>
           <ArrowRight size={14} />
         </Link>

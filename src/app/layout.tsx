@@ -27,8 +27,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN" data-theme="dark">
-      <body className="min-h-screen flex flex-col bg-[#0d0e12] text-[#f1f3f9] antialiased">
+    <html lang="zh-CN" data-theme="light">
+      <body className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--foreground)] antialiased">
         <LanguageProvider>
           <Navbar />
           <main className="flex-1">{children}</main>

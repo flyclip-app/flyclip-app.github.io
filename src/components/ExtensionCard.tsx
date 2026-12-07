@@ -66,23 +66,23 @@ export default function ExtensionCard({ extension, onOpenModal }: Props) {
   };
 
   return (
-    <div className="bg-[#1c1e27] border border-[#2d3142] hover:border-blue-500/60 rounded-xl p-5 flex flex-col justify-between transition-all hover:-translate-y-1 hover:shadow-xl group">
+    <div className="bg-[var(--card)] border border-[var(--border)] hover:border-[var(--border)] rounded-xl p-5 flex flex-col justify-between transition-all hover:-translate-y-1 hover:shadow-xl group">
       <div>
         {/* Header */}
         <div className="flex items-start gap-3.5 mb-3">
-          <div className="w-11 h-11 rounded-lg bg-[#14161d] border border-[#2d3142] flex items-center justify-center font-bold text-base text-blue-400 group-hover:border-blue-500/40 transition-colors flex-shrink-0">
+          <div className="w-11 h-11 rounded-lg bg-[var(--well)] border border-[var(--border)] flex items-center justify-center font-bold text-base text-[var(--accent)] group-hover:border-[var(--border)] transition-colors flex-shrink-0">
             <ExtensionIcon icon={extension.icon} name={extension.name} className="w-6 h-6" size={24} />
           </div>
           <div className="min-w-0 flex-1">
-            <h3 className="font-bold text-slate-100 text-base leading-snug truncate">
+            <h3 className="font-bold text-[var(--foreground)] text-base leading-snug truncate">
               {lang === "en" ? (extension.nameEn || extension.name) : (extension.nameZh || extension.name)}
             </h3>
-            <p className="text-xs text-slate-500 font-mono truncate">{extension.id}</p>
+            <p className="text-xs text-[var(--secondary)] font-mono truncate">{extension.id}</p>
           </div>
         </div>
 
         {/* Description */}
-        <p className="text-sm text-slate-400 leading-relaxed mb-4 line-clamp-2">
+        <p className="text-sm text-[var(--secondary)] leading-relaxed mb-4 line-clamp-2">
           {lang === "en" ? (extension.description || extension.descriptionZh) : (extension.descriptionZh || extension.description)}
         </p>
       </div>
@@ -90,17 +90,17 @@ export default function ExtensionCard({ extension, onOpenModal }: Props) {
       <div>
         {/* Tags */}
         <div className="flex items-center gap-2 mb-4 flex-wrap">
-          <span className="text-xs px-2 py-0.5 rounded bg-[#14161d] text-slate-400 border border-[#2d3142]">
+          <span className="text-xs px-2 py-0.5 rounded bg-[var(--well)] text-[var(--secondary)] border border-[var(--border)]">
             {getCategoryLabel(extension.category)}
           </span>
           <span className={`text-xs px-2 py-0.5 rounded border font-medium ${
             extension.type === "js"
               ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
               : extension.type === "url"
-              ? "bg-blue-500/10 text-blue-400 border-blue-500/20"
+              ? "bg-[var(--card-hover)] text-[var(--accent)] border-[var(--border)]"
               : extension.type === "powershell"
               ? "bg-amber-500/10 text-amber-400 border-amber-500/20"
-              : "bg-[#14161d] text-slate-400 border-[#2d3142]"
+              : "bg-[var(--well)] text-[var(--secondary)] border-[var(--border)]"
           }`}>
             {getTypeLabel(extension.type)}
           </span>
@@ -112,11 +112,11 @@ export default function ExtensionCard({ extension, onOpenModal }: Props) {
         </div>
 
         {/* Actions */}
-        <div className="pt-3 border-t border-[#2d3142] flex items-center gap-2">
+        <div className="pt-3 border-t border-[var(--border)] flex items-center gap-2">
           <button
             onClick={handleInstallClick}
             title={lang === "zh" ? "一键打开安装引导并唤起客户端" : "One-click install into FlyClip"}
-            className="flex-1 py-1.5 px-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-md shadow-blue-500/20 active:scale-95"
+            className="flex-1 py-1.5 px-3 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-md  active:scale-95"
           >
             <Zap size={13} className="text-amber-300" />
             <span>{t("extensions.installBtn")}</span>
@@ -126,7 +126,7 @@ export default function ExtensionCard({ extension, onOpenModal }: Props) {
             href={downloadUrl}
             download={`${pkgName}.flyclipextz`}
             title={lang === "zh" ? "下载离线 .flyclipextz 文件" : "Download offline .flyclipextz file"}
-            className="p-1.5 rounded-lg bg-[#14161d] border border-[#2d3142] hover:border-slate-400 text-slate-300 hover:text-white transition-colors"
+            className="p-1.5 rounded-lg bg-[var(--well)] border border-[var(--border)] hover:border-slate-400 text-[var(--secondary)] hover:text-[var(--foreground)] transition-colors"
           >
             <Download size={14} />
           </a>
@@ -134,7 +134,7 @@ export default function ExtensionCard({ extension, onOpenModal }: Props) {
           <button
             onClick={() => onOpenModal(extension, false)}
             title={lang === "zh" ? "查看扩展详情与源码" : "View details and source"}
-            className="py-1.5 px-2.5 rounded-lg bg-[#14161d] border border-[#2d3142] hover:border-slate-400 text-slate-300 hover:text-white text-xs font-semibold flex items-center justify-center gap-1 transition-colors"
+            className="py-1.5 px-2.5 rounded-lg bg-[var(--well)] border border-[var(--border)] hover:border-slate-400 text-[var(--secondary)] hover:text-[var(--foreground)] text-xs font-semibold flex items-center justify-center gap-1 transition-colors"
           >
             <Eye size={13} />
             <span>{lang === "zh" ? "详情" : "Details"}</span>

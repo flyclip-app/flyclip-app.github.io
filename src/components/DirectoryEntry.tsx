@@ -34,26 +34,26 @@ export default function DirectoryEntry({ extension, onOpenModal }: Props) {
       case "js":
         return { label: "JS", bg: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" };
       case "url":
-        return { label: "URL", bg: "bg-blue-500/10 text-blue-400 border-blue-500/20" };
+        return { label: "URL", bg: "bg-[var(--card-hover)] text-[var(--accent)] border-[var(--border)]" };
       case "powershell":
         return { label: "PS", bg: "bg-amber-500/10 text-amber-400 border-amber-500/20" };
       case "keys":
         return { label: "Keys", bg: "bg-purple-500/10 text-purple-400 border-purple-500/20" };
       default:
-        return { label: type.toUpperCase(), bg: "bg-slate-800 text-slate-400 border-slate-700" };
+        return { label: type.toUpperCase(), bg: "bg-[var(--card-hover)] text-[var(--secondary)] border-slate-700" };
     }
   };
 
   const typeBadge = getTypeBadge(extension.type);
 
   return (
-    <div className="flex items-center gap-3 sm:gap-4 py-2.5 px-3 rounded-xl hover:bg-[#14161d] border border-transparent hover:border-[#2d3142] transition-colors group">
+    <div className="flex items-center gap-3 sm:gap-4 py-2.5 px-3 rounded-xl hover:bg-[var(--well)] border border-transparent hover:border-[var(--border)] transition-colors group">
       {/* Download Icon Button */}
       <a
         href={downloadUrl}
         download={`${pkgName}.flyclipextz`}
         title={lang === "zh" ? `下载离线安装包 (${pkgName}.flyclipextz)` : `Download ${pkgName}.flyclipextz`}
-        className="w-8 h-8 rounded-lg bg-[#14161d] border border-[#2d3142] hover:border-blue-500 text-slate-400 hover:text-white flex items-center justify-center flex-shrink-0 transition-colors shadow-sm"
+        className="w-8 h-8 rounded-lg bg-[var(--well)] border border-[var(--border)] hover:border-[var(--border)] text-[var(--secondary)] hover:text-[var(--foreground)] flex items-center justify-center flex-shrink-0 transition-colors shadow-sm"
       >
         <Download size={14} />
       </a>
@@ -61,7 +61,7 @@ export default function DirectoryEntry({ extension, onOpenModal }: Props) {
       {/* Extension Icon */}
       <div
         onClick={() => onOpenModal(extension, false)}
-        className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#14161d] border border-[#2d3142] flex items-center justify-center font-bold text-blue-400 group-hover:border-blue-500/40 transition-colors flex-shrink-0 cursor-pointer shadow-sm"
+        className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[var(--well)] border border-[var(--border)] flex items-center justify-center font-bold text-[var(--accent)] group-hover:border-[var(--border)] transition-colors flex-shrink-0 cursor-pointer shadow-sm"
       >
         <ExtensionIcon icon={extension.icon} name={extension.name} className="w-5 h-5" size={20} />
       </div>
@@ -71,7 +71,7 @@ export default function DirectoryEntry({ extension, onOpenModal }: Props) {
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => onOpenModal(extension, false)}
-            className="font-bold text-slate-100 text-sm sm:text-base hover:text-blue-400 text-left transition-colors cursor-pointer"
+            className="font-bold text-[var(--foreground)] text-sm sm:text-base hover:text-[var(--accent)] text-left transition-colors cursor-pointer"
           >
             {displayName}
           </button>
@@ -79,13 +79,13 @@ export default function DirectoryEntry({ extension, onOpenModal }: Props) {
             {typeBadge.label}
           </span>
           {extension.hasOptions && (
-            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 flex items-center gap-0.5">
+            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[var(--card-hover)] text-[var(--accent)] border border-[var(--border)] flex items-center gap-0.5">
               <Settings size={10} />
               <span>{lang === "zh" ? "选项" : "Options"}</span>
             </span>
           )}
         </div>
-        <p className="text-xs sm:text-sm text-slate-400 line-clamp-1 mt-0.5 leading-relaxed">
+        <p className="text-xs sm:text-sm text-[var(--secondary)] line-clamp-1 mt-0.5 leading-relaxed">
           {displayDesc}
         </p>
       </div>
@@ -95,7 +95,7 @@ export default function DirectoryEntry({ extension, onOpenModal }: Props) {
         <button
           onClick={handleInstallClick}
           title={lang === "zh" ? "一键呼起 FlyClip 客户端安装" : "One-click install into FlyClip"}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600/90 hover:bg-blue-500 text-white text-xs font-semibold transition-all shadow-sm active:scale-95"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--card-hover)] hover:bg-[var(--action-hover)] text-[var(--foreground)] text-xs font-semibold transition-all shadow-sm active:scale-95"
         >
           <Zap size={12} className="text-amber-300" />
           <span className="hidden sm:inline">{lang === "zh" ? "一键安装" : "Install"}</span>
