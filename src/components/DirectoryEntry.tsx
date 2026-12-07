@@ -1,7 +1,7 @@
 "use client";
 
 import { ExtensionItem, getExtensionPackageName } from "@/data/extensions";
-import { Download, Settings, Zap } from "lucide-react";
+import { Download, Settings, PackagePlus } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageContext";
 import ExtensionIcon from "@/components/ExtensionIcon";
 
@@ -94,10 +94,11 @@ export default function DirectoryEntry({ extension, onOpenModal }: Props) {
       <div className="flex-shrink-0">
         <button
           onClick={handleInstallClick}
+          aria-label={lang === "zh" ? "一键安装" : "Install"}
           title={lang === "zh" ? "一键呼起 FlyClip 客户端安装" : "One-click install into FlyClip"}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--card-hover)] hover:bg-[var(--action-hover)] text-[var(--foreground)] text-xs font-semibold transition-all shadow-sm active:scale-95"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--card-hover)] hover:bg-[var(--surface-subtle)] text-[var(--foreground)] text-xs font-semibold transition-all shadow-sm active:scale-95"
         >
-          <Zap size={12} className="text-amber-300" />
+          <PackagePlus size={15} strokeWidth={1.75} aria-hidden="true" />
           <span className="hidden sm:inline">{lang === "zh" ? "一键安装" : "Install"}</span>
         </button>
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { ExtensionItem, getExtensionPackageName } from "@/data/extensions";
-import { X, Copy, Check, Download, Zap, ArrowRight, ExternalLink } from "lucide-react";
+import { X, Copy, Check, Download, PackagePlus, ArrowRight, ExternalLink } from "lucide-react";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useI18n } from "@/i18n/LanguageContext";
@@ -79,7 +79,7 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
             <div className="p-4 rounded-xl bg-[var(--card-hover)] border border-[var(--border)] text-xs sm:text-sm text-[var(--accent)] space-y-2 animate-in fade-in duration-300">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 font-bold text-[var(--foreground)]">
-                  <Zap size={16} className="text-amber-400 animate-pulse" />
+                  <PackagePlus size={15} strokeWidth={1.75} aria-hidden="true" />
                   <span>{lang === "zh" ? "正在尝试呼起 FlyClip 客户端安装..." : "Attempting to launch FlyClip client..."}</span>
                 </div>
                 <button
@@ -128,7 +128,7 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
               <div className="p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] space-y-2 flex flex-col justify-between">
                 <div className="space-y-1">
                   <div className="flex items-center gap-1.5 font-bold text-[var(--foreground)] text-xs">
-                    <Zap size={14} className="text-amber-400" />
+                    <PackagePlus size={15} strokeWidth={1.75} aria-hidden="true" />
                     <span>{lang === "zh" ? "方式一：一键唤起安装 (绑定更新源)" : "Method 1: One-Click Install (Auto Updates)"}</span>
                   </div>
                   <p className="text-[11px] text-[var(--secondary)] leading-relaxed">
@@ -144,7 +144,7 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
                   onClick={() => setSchemeInvoked(true)}
                   className="w-full py-2 px-3 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-md "
                 >
-                  <Zap size={13} className="text-amber-300" />
+                  <PackagePlus size={15} strokeWidth={1.75} aria-hidden="true" />
                   <span>{lang === "zh" ? "一键安装到 FlyClip" : "Install to FlyClip"}</span>
                   <ExternalLink size={12} />
                 </a>
@@ -188,7 +188,7 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
                   rel="noopener noreferrer"
                   className="text-xs text-amber-400 hover:text-amber-300 flex items-center gap-1 font-medium"
                 >
-                  <Zap size={12} />
+                  <PackagePlus size={15} strokeWidth={1.75} aria-hidden="true" />
                   <span>{lang === "zh" ? "载入 Snippet" : "Load Snippet"}</span>
                   <ExternalLink size={11} />
                 </a>
@@ -223,7 +223,7 @@ export default function ExtensionModal({ extension, autoTriggerInstall, onClose 
               rel="noopener noreferrer"
               className="px-4 py-2 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-medium text-xs sm:text-sm transition-colors flex items-center gap-1.5 shadow-md "
             >
-              <Zap size={14} className="text-amber-300" />
+              <PackagePlus size={15} strokeWidth={1.75} aria-hidden="true" />
               <span>{lang === "zh" ? "一键安装" : "Install"}</span>
               <ExternalLink size={12} />
             </a>

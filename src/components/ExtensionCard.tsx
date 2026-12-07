@@ -1,7 +1,7 @@
 "use client";
 
 import { ExtensionItem, getExtensionPackageName } from "@/data/extensions";
-import { Download, Eye, Settings, Zap } from "lucide-react";
+import { Download, Eye, Settings, PackagePlus } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageContext";
 import ExtensionIcon from "@/components/ExtensionIcon";
 
@@ -118,7 +118,7 @@ export default function ExtensionCard({ extension, onOpenModal }: Props) {
             title={lang === "zh" ? "一键打开安装引导并唤起客户端" : "One-click install into FlyClip"}
             className="flex-1 py-1.5 px-3 rounded-lg bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-md  active:scale-95"
           >
-            <Zap size={13} className="text-amber-300" />
+            <PackagePlus size={15} strokeWidth={1.75} aria-hidden="true" />
             <span>{t("extensions.installBtn")}</span>
           </button>
 

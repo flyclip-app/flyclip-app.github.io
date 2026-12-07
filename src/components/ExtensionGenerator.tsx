@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useMemo } from "react";
-import { Copy, Check, Sparkles, Wrench, Download, Zap, Code, Terminal, Globe, Keyboard } from "lucide-react";
+import { Copy, Check, Sparkles, Wrench, Download, PackagePlus, Code, Terminal, Globe, Keyboard } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageContext";
 
 interface OptionItem {
@@ -367,7 +367,7 @@ export default function ExtensionGenerator() {
             className="px-3.5 py-2 rounded-xl bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] text-xs font-semibold flex items-center gap-1.5 transition-all shadow-md  active:scale-95"
             title={lang === "en" ? "One-click install into FlyClip" : "一键唤起 FlyClip 客户端安装此扩展"}
           >
-            <Zap size={14} className="text-amber-300" />
+            <PackagePlus size={15} strokeWidth={1.75} aria-hidden="true" />
             <span>
               {installed
                 ? lang === "en" ? "Launched..." : "已唤起安装..."
@@ -865,7 +865,7 @@ export default function ExtensionGenerator() {
               onClick={handleInstallToFlyClip}
               className="w-full py-2.5 px-4 rounded-xl bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg  active:scale-95"
             >
-              <Zap size={15} className="text-amber-300" />
+              <PackagePlus size={15} strokeWidth={1.75} aria-hidden="true" />
               <span>{lang === "en" ? "Install Snippet to FlyClip" : "直接载入 Snippet 到 FlyClip 安装"}</span>
             </button>
             <p className="text-[11px] text-[var(--secondary)] text-center leading-normal">
