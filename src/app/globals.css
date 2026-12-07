@@ -17,6 +17,8 @@
   --accent-hover: #45443e;
   --accent-text: #393832;
   --accent-soft: rgba(65, 61, 51, 0.1);
+  --doc-highlight: #4a6255;
+  --doc-highlight-soft: #edf1ed;
   --btn-primary-bg: #292823;
   --btn-primary-hover: #45443e;
   --btn-primary-fg: #ffffff;
@@ -46,6 +48,8 @@
   --accent-hover: #ffffff;
   --accent-text: #e5e1d7;
   --accent-soft: rgba(215, 210, 196, 0.14);
+  --doc-highlight: #a1b4a6;
+  --doc-highlight-soft: #29312c;
   --btn-primary-bg: #efece5;
   --btn-primary-hover: #ffffff;
   --btn-primary-fg: #24231f;

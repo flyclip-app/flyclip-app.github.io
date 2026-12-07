@@ -19,8 +19,8 @@ export default function DevActionsPage() {
         </div>
 
         {/* Zero Heavy Runtime Banner */}
-        <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs sm:text-sm text-emerald-300 space-y-1">
-          <div className="flex items-center gap-2 font-bold text-emerald-400">
+        <div className="p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] text-xs sm:text-sm text-[var(--secondary)] space-y-1">
+          <div className="flex items-center gap-2 font-bold text-[var(--foreground)]">
             <Zap size={16} />
             <span>Zero Heavy Runtime Guarantee</span>
           </div>
@@ -44,9 +44,9 @@ export default function DevActionsPage() {
               </thead>
               <tbody className="divide-y divide-[var(--border)] text-[var(--secondary)]">
                 <tr>
-                  <td className="py-3 px-3 font-mono text-emerald-400 font-bold">JavaScript / TS</td>
-                  <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold text-xs">Primary Choice</span></td>
-                  <td className="py-3 px-3"><span className="text-emerald-400 font-medium">Universal</span></td>
+                  <td className="py-3 px-3 font-mono text-[var(--foreground)] font-bold">JavaScript / TS</td>
+                  <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-[var(--doc-highlight-soft)] text-[var(--doc-highlight)] font-semibold text-xs">Primary Choice</span></td>
+                  <td className="py-3 px-3"><span className="text-[var(--foreground)] font-medium">Universal</span></td>
                   <td className="py-3 px-3">Recommended. Embedded QuickJS with cross-platform native process and async HTTP fetch.</td>
                 </tr>
                 <tr>
@@ -96,11 +96,11 @@ actions:
 
           {/* Example 2 */}
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
-            <h3 className="font-bold text-[var(--foreground)] text-base text-emerald-400 flex items-center gap-2">
+            <h3 className="font-bold text-[var(--foreground)] text-base flex items-center gap-2">
               <Code size={16} />
               <span>Example 2: Pure JavaScript Text Transform (Recommended)</span>
             </h3>
-            <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-emerald-200">
+            <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
               <pre>{`name: CamelCase Convert
 identifier: com.flyclip.extension.camel-case
 description: Convert text with underscores or spaces to camelCase
@@ -117,11 +117,11 @@ actions:
 
           {/* Example 3 */}
           <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
-            <h3 className="font-bold text-[var(--foreground)] text-base text-emerald-400 flex items-center gap-2">
+            <h3 className="font-bold text-[var(--foreground)] text-base flex items-center gap-2">
               <Terminal size={16} />
               <span>Example 3: Cross-Platform Native Command (flyclip.run)</span>
             </h3>
-            <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-emerald-200">
+            <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
               <pre>{`name: Git Status
 identifier: com.flyclip.extension.git-status
 icon: iconify:simple-icons:git
@@ -164,8 +164,8 @@ actions:
       </div>
 
       {/* Zero Heavy Runtime Banner */}
-      <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs sm:text-sm text-emerald-300 space-y-1">
-        <div className="flex items-center gap-2 font-bold text-emerald-400">
+      <div className="p-4 rounded-xl bg-[var(--well)] border border-[var(--border)] text-xs sm:text-sm text-[var(--secondary)] space-y-1">
+        <div className="flex items-center gap-2 font-bold text-[var(--foreground)]">
           <Zap size={16} />
           <span>零笨重依赖架构保证 (Zero Heavy Runtime)</span>
         </div>
@@ -189,9 +189,9 @@ actions:
             </thead>
             <tbody className="divide-y divide-[var(--border)] text-[var(--secondary)]">
               <tr>
-                <td className="py-3 px-3 font-mono text-emerald-400 font-bold">JavaScript / TS</td>
-                <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold text-xs">推荐首选</span></td>
-                <td className="py-3 px-3"><span className="text-emerald-400 font-medium">全平台通用</span></td>
+                <td className="py-3 px-3 font-mono text-[var(--foreground)] font-bold">JavaScript / TS</td>
+                <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-[var(--doc-highlight-soft)] text-[var(--doc-highlight)] font-semibold text-xs">推荐首选</span></td>
+                <td className="py-3 px-3"><span className="text-[var(--foreground)] font-medium">全平台通用</span></td>
                 <td className="py-3 px-3">核心推荐。内嵌 QuickJS，支持调用跨平台本地命令与网络请求。</td>
               </tr>
               <tr>
@@ -241,11 +241,11 @@ actions:
 
         {/* Example 2 */}
         <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
-          <h3 className="font-bold text-[var(--foreground)] text-base text-emerald-400 flex items-center gap-2">
+          <h3 className="font-bold text-[var(--foreground)] text-base flex items-center gap-2">
             <Code size={16} />
             <span>示例 2：纯 JavaScript 文本转换扩展 (推荐首选)</span>
           </h3>
-          <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-emerald-200">
+          <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
             <pre>{`name: 驼峰命名转换
 identifier: com.flyclip.extension.camel-case
 description: 将下划线或空格文本转换为 camelCase
@@ -262,11 +262,11 @@ actions:
 
         {/* Example 3 */}
         <div className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
-          <h3 className="font-bold text-[var(--foreground)] text-base text-emerald-400 flex items-center gap-2">
+          <h3 className="font-bold text-[var(--foreground)] text-base flex items-center gap-2">
             <Terminal size={16} />
             <span>示例 3：JavaScript 跨平台调用本地 CLI 命令 (flyclip.run)</span>
           </h3>
-          <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-emerald-200">
+          <div className="p-3.5 rounded-lg bg-[var(--well)] font-mono text-xs text-[var(--doc-highlight)]">
             <pre>{`name: Git 状态速览
 identifier: com.flyclip.extension.git-status
 icon: iconify:simple-icons:git
