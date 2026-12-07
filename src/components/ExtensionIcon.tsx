@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Timer, Puzzle } from "lucide-react";
 
 interface Props {
   icon: string;
@@ -130,10 +131,13 @@ export default function ExtensionIcon({ icon, name, className = "w-5 h-5", size 
     );
   }
 
-  // Short badge / emoji (e.g. "ST", "123", "Aa", "DS", "⏱️", "MD", "B64")
+  if (/\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20e3/u.test(icon)) {
+    const Glyph = /\u23f1/u.test(icon) ? Timer : Puzzle;
+    return <Glyph size={size} className={className} aria-hidden="true" />;
+  }
   const isShort = icon.length <= 4 && !icon.includes(":");
-  const displayBadge = isShort ? icon : (name ? name.slice(0, 2).toUpperCase() : "⚡");
-
+  const displayBadge = isShort ? icon : name?.slice(0, 2).toUpperCase();
+  if (!displayBadge) return <Puzzle size={size} className={className} aria-hidden="true" />;
   return (
     <span className="font-extrabold text-xs select-none tracking-tight text-[var(--accent)] flex items-center justify-center">
       {displayBadge}

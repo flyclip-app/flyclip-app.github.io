@@ -637,19 +637,19 @@ flyclip.pressKey("ctrl v");`}</pre>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
-            <div className="font-bold text-emerald-400">📖 1. 读取剪贴板</div>
+            <div className="font-bold text-emerald-400">1. 读取剪贴板</div>
             <code className="text-[var(--secondary)] font-mono block">flyclip.readClipboard()</code>
             <p className="text-[var(--secondary)] text-[11px]">读取并返回当前系统剪贴板中的纯文本。</p>
           </div>
 
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
-            <div className="font-bold text-[var(--accent)]">✍️ 2. 写入剪贴板</div>
+            <div className="font-bold text-[var(--accent)]">2. 写入剪贴板</div>
             <code className="text-[var(--secondary)] font-mono block">flyclip.copy(text)</code>
             <p className="text-[var(--secondary)] text-[11px]">将指定文本写入系统剪贴板（返回布尔值）。</p>
           </div>
 
           <div className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
-            <div className="font-bold text-[var(--ink-secondary)]">📋 3. 模拟粘贴到光标处</div>
+            <div className="font-bold text-[var(--ink-secondary)]">3. 模拟粘贴到光标处</div>
             <code className="text-[var(--secondary)] font-mono block">flyclip.paste(text?)</code>
             <p className="text-[var(--secondary)] text-[11px]">模拟按下 Ctrl+V 快捷键将文本粘贴至焦点输入框。</p>
           </div>

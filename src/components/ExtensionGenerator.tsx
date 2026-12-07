@@ -437,7 +437,7 @@ export default function ExtensionGenerator() {
                 <input
                   type="text"
                   value={icon}
-                  placeholder={lang === "en" ? "e.g. Aa, ⚡, or iconify:lucide:search" : "如 Aa, ⚡, 或 iconify:lucide:search"}
+                  placeholder={lang === "en" ? "e.g. Aa, MD, or iconify:lucide:search" : "如 Aa, MD, 或 iconify:lucide:search"}
                   onChange={(e) => setIcon(e.target.value)}
                   className="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--border)]"
                 />
@@ -490,7 +490,7 @@ export default function ExtensionGenerator() {
                 <Code size={18} className={actionType === "javascript" ? "text-emerald-400" : "text-[var(--secondary)]"} />
                 <span className="text-xs">JavaScript</span>
                 <span className="text-[10px] text-emerald-400/80">
-                  {lang === "en" ? "🥇 Recommended" : "🥇 首选推荐"}
+                  {lang === "en" ? "Recommended" : "首选推荐"}
                 </span>
               </button>
 
@@ -632,11 +632,11 @@ export default function ExtensionGenerator() {
                 <p>
                   {lang === "en" ? (
                     <>
-                      <strong>💡 Standard JS APIs</strong>: <code>flyclip.input.text</code> (selected text), <code>flyclip.pressKey(&quot;ctrl c&quot;)</code> (simulate keys), <code>flyclip.options.*</code> (parameters), <code>return &quot;result&quot;</code> (auto-replaces selection with <code>after: paste-result</code>), <code>await flyclip.fetch()</code> (HTTP fetch), <code>flyclip.run()</code> (native sub-process).
+                      <strong>Standard JS APIs</strong>: <code>flyclip.input.text</code> (selected text), <code>flyclip.pressKey(&quot;ctrl c&quot;)</code> (simulate keys), <code>flyclip.options.*</code> (parameters), <code>return &quot;result&quot;</code> (auto-replaces selection with <code>after: paste-result</code>), <code>await flyclip.fetch()</code> (HTTP fetch), <code>flyclip.run()</code> (native sub-process).
                     </>
                   ) : (
                     <>
-                      <strong>💡 JS 常用 API 说明</strong>：<code>flyclip.input.text</code>（选中文本）、<code>flyclip.pressKey(&quot;ctrl c&quot;)</code>（模拟快捷键）、<code>flyclip.options.*</code>（配置项）、<code>return &quot;结果&quot;</code>（配合 <code>after: paste-result</code> 自动替换选区）、<code>await flyclip.fetch(url, options)</code>（HTTP 请求）、<code>flyclip.run(cmd, args)</code>（唤起本地程序）。
+                      <strong>JS 常用 API 说明</strong>：<code>flyclip.input.text</code>（选中文本）、<code>flyclip.pressKey(&quot;ctrl c&quot;)</code>（模拟快捷键）、<code>flyclip.options.*</code>（配置项）、<code>return &quot;结果&quot;</code>（配合 <code>after: paste-result</code> 自动替换选区）、<code>await flyclip.fetch(url, options)</code>（HTTP 请求）、<code>flyclip.run(cmd, args)</code>（唤起本地程序）。
                     </>
                   )}
                 </p>

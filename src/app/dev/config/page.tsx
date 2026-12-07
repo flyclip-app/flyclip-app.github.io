@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Globe } from "lucide-react";
+import { ArrowLeft, ArrowRight, Zap, Globe } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageContext";
 
 export default function DevConfigPage() {
@@ -150,7 +150,7 @@ export default function DevConfigPage() {
         {/* Requirements Specification Section */}
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
-            <span className="text-emerald-400">⚡</span>
+            <Zap size={16} aria-hidden="true" className="text-emerald-400" />
             <span>Activation Requirements & Narrowing (<code>requirements</code>)</span>
           </h2>
           <p className="text-xs sm:text-sm text-[var(--secondary)]">
@@ -418,7 +418,7 @@ actions:
       {/* Requirements Specification Section */}
       <div className="space-y-4">
         <h2 className="text-xl font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2 flex items-center gap-2">
-          <span className="text-emerald-400">⚡</span>
+          <Zap size={16} aria-hidden="true" className="text-emerald-400" />
           <span>匹配门禁与文本收窄规范 (<code>requirements</code>)</span>
         </h2>
         <p className="text-xs sm:text-sm text-[var(--secondary)]">

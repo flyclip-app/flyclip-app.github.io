@@ -28,7 +28,7 @@ export default function GuideBasicsPage() {
                 Select text anywhere with your left mouse button. Upon releasing the mouse, the FlyClip action palette floats right above the selection.
               </p>
               <p className="text-xs text-[var(--secondary)]">
-                💡 Smart Filtering: If an excluded app or fullscreen game is active, FlyClip automatically stays silent.
+                Smart Filtering: If an excluded app or fullscreen game is active, FlyClip automatically stays silent.
               </p>
             </div>
 
@@ -82,7 +82,7 @@ export default function GuideBasicsPage() {
               在任意应用程序中使用鼠标左键拖拽选中文本，松开鼠标时，FlyClip 动作栏会自动在选中文本的正上方弹出。
             </p>
             <p className="text-xs text-[var(--secondary)]">
-              💡 智能过滤：如果当前程序处于全屏游戏模式或特定排除名单中，FlyClip 会自动静默不弹出。
+              智能过滤：如果当前程序处于全屏游戏模式或特定排除名单中，FlyClip 会自动静默不弹出。
             </p>
           </div>
 

@@ -52,7 +52,7 @@ export default function GuideRulesPage() {
             <ul className="text-xs text-[var(--secondary)] space-y-1.5 list-disc list-inside">
               <li>Click <strong>&quot;Select from Running Apps...&quot;</strong> in Settings to open a fast, multi-threaded background process scanner.</li>
               <li>Filter running desktop applications in real-time or toggle <strong>&quot;Include Background Processes&quot;</strong>.</li>
-              <li>Or click <strong>&quot;📂 Browse .exe file...&quot;</strong> to directly pick any executable on your disk.</li>
+              <li>Or click <strong>&quot;Browse .exe file...&quot;</strong> to directly pick any executable on your disk.</li>
             </ul>
           </div>
         </div>
@@ -188,7 +188,7 @@ export default function GuideRulesPage() {
           <ul className="text-xs text-[var(--secondary)] space-y-1.5 list-disc list-inside">
             <li>在设置中点击 <strong>「从运行中的应用选择...」</strong>，后台多线程极速扫描桌面窗口与进程，UI 全程 0 卡顿。</li>
             <li>支持实时输入进程名或窗口标题即时搜索过滤，可自由勾选 <strong>「包含后台进程」</strong>。</li>
-            <li>亦可点击 <strong>「📂 浏览 .exe 文件...」</strong> 直接通过文件管理器选择磁盘中的程序。</li>
+            <li>亦可点击 <strong>「浏览 .exe 文件...」</strong> 直接通过文件管理器选择磁盘中的程序。</li>
           </ul>
         </div>
       </div>

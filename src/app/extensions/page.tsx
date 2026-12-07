@@ -4,7 +4,7 @@ import { useState, useMemo } from "react";
 import { EXTENSIONS_DATA, ExtensionItem } from "@/data/extensions";
 import DirectoryEntry from "@/components/DirectoryEntry";
 import ExtensionModal from "@/components/ExtensionModal";
-import { Search, Sparkles, X, Filter } from "lucide-react";
+import { Search, Sparkles, X, Filter, Globe, PenLine, Zap, Package, type LucideIcon } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageContext";
 
 type ArrangeMode = "categories" | "alpha" | "newest";
@@ -14,15 +14,15 @@ interface CategoryMeta {
   slug: string;
   titleEn: string;
   titleZh: string;
-  icon: string;
+  icon: LucideIcon;
 }
 
 const CATEGORIES_CONFIG: CategoryMeta[] = [
-  { id: "translation", slug: "translation", titleEn: "Translation & Language", titleZh: "翻译与语言", icon: "🌐" },
-  { id: "search_ai", slug: "search-ai", titleEn: "Search, Academic & Community", titleZh: "搜索、学术与社区", icon: "🔍" },
-  { id: "text_tools", slug: "text-tools", titleEn: "Text Tools & Formatting", titleZh: "文本处理与清洗", icon: "✍️" },
-  { id: "developer", slug: "developer", titleEn: "Developer & Engineering", titleZh: "开发与工程工具", icon: "⚡" },
-  { id: "shopping", slug: "shopping-notes", titleEn: "Notes, Media & Utilities", titleZh: "云笔记、影音与生活", icon: "📦" },
+  { id: "translation", slug: "translation", titleEn: "Translation & Language", titleZh: "翻译与语言", icon: Globe },
+  { id: "search_ai", slug: "search-ai", titleEn: "Search, Academic & Community", titleZh: "搜索、学术与社区", icon: Search },
+  { id: "text_tools", slug: "text-tools", titleEn: "Text Tools & Formatting", titleZh: "文本处理与清洗", icon: PenLine },
+  { id: "developer", slug: "developer", titleEn: "Developer & Engineering", titleZh: "开发与工程工具", icon: Zap },
+  { id: "shopping", slug: "shopping-notes", titleEn: "Notes, Media & Utilities", titleZh: "云笔记、影音与生活", icon: Package },
 ];
 
 export default function ExtensionsPage() {
@@ -170,7 +170,7 @@ export default function ExtensionsPage() {
                     : "bg-[var(--card)] text-[var(--secondary)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] border border-[var(--border)]"
                 }`}
               >
-                <span>{cat.icon}</span>
+                <cat.icon size={16} aria-hidden="true" />
                 <span>{lang === "zh" ? cat.titleZh : cat.titleEn}</span>
                 <span className="opacity-70 text-[10px]">({categoryCounts[cat.id] || 0})</span>
               </button>
@@ -246,7 +246,7 @@ export default function ExtensionsPage() {
             categorizedGroups.map((group) => (
               <section key={group.meta.id} className="space-y-2">
                 <div className="flex items-center gap-2 pb-1.5 border-b border-[var(--border)]">
-                  <span className="text-base">{group.meta.icon}</span>
+                  <group.meta.icon size={18} aria-hidden="true" />
                   <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] tracking-tight">
                     {lang === "zh" ? group.meta.titleZh : group.meta.titleEn}
                   </h2>

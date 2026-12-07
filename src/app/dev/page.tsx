@@ -35,7 +35,7 @@ export default function DevOverviewPage() {
         <div className="p-5 rounded-2xl bg-gradient-to-br from-[var(--card-hover)] to-[var(--card)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] uppercase tracking-wider">
-              <span>🤖 New AI Skill Available</span>
+              <span>New AI Skill Available</span>
             </div>
             <h4 className="text-base font-bold text-[var(--foreground)]">Develop FlyClip Extensions with AI Assistants</h4>
             <p className="text-xs text-[var(--secondary)]">
@@ -105,7 +105,7 @@ actions:
       <div className="p-5 rounded-2xl bg-gradient-to-br from-[var(--card-hover)] to-[var(--card)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] uppercase tracking-wider">
-            <span>🤖 全新 AI Skill 支持</span>
+            <span>全新 AI Skill 支持</span>
           </div>
           <h4 className="text-base font-bold text-[var(--foreground)]">让 AI 助手直接帮你定制开发扩展</h4>
           <p className="text-xs text-[var(--secondary)]">

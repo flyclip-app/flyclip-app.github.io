@@ -45,26 +45,26 @@ export default function DevActionsPage() {
               <tbody className="divide-y divide-[var(--border)] text-[var(--secondary)]">
                 <tr>
                   <td className="py-3 px-3 font-mono text-emerald-400 font-bold">JavaScript / TS</td>
-                  <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold text-xs">🥇 Primary Choice</span></td>
-                  <td className="py-3 px-3"><span className="text-emerald-400 font-medium">🌐 Universal</span></td>
+                  <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold text-xs">Primary Choice</span></td>
+                  <td className="py-3 px-3"><span className="text-emerald-400 font-medium">Universal</span></td>
                   <td className="py-3 px-3">Recommended. Embedded QuickJS with cross-platform native process and async HTTP fetch.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--accent)] font-bold">URL Template</td>
-                  <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-[var(--card-hover)] text-[var(--accent)] font-semibold text-xs">🥇 Primary Choice</span></td>
-                  <td className="py-3 px-3"><span className="text-[var(--accent)] font-medium">🌐 Universal</span></td>
+                  <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-[var(--card-hover)] text-[var(--accent)] font-semibold text-xs">Primary Choice</span></td>
+                  <td className="py-3 px-3"><span className="text-[var(--accent)] font-medium">Universal</span></td>
                   <td className="py-3 px-3">Ideal for search engines, web translation, and browser navigation.</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-[var(--secondary)]">Key Combo</td>
-                  <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-[var(--well)] text-[var(--secondary)] font-semibold text-xs">🥈 Secondary</span></td>
-                  <td className="py-3 px-3"><span className="text-[var(--secondary)]">🌐 Universal</span></td>
+                  <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-[var(--well)] text-[var(--secondary)] font-semibold text-xs">Secondary</span></td>
+                  <td className="py-3 px-3"><span className="text-[var(--secondary)]">Universal</span></td>
                   <td className="py-3 px-3">Simulates standard keyboard shortcuts (e.g. <code>ctrl c</code>, <code>ctrl v</code>).</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-3 font-mono text-amber-400">PowerShell (.ps1)</td>
-                  <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 font-semibold text-xs">⚠️ Not Recommended</span></td>
-                  <td className="py-3 px-3"><span className="text-amber-400 font-medium">🪟 Windows Only</span></td>
+                  <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 font-semibold text-xs">Not Recommended</span></td>
+                  <td className="py-3 px-3"><span className="text-amber-400 font-medium">Windows Only</span></td>
                   <td className="py-3 px-3">Cannot run on macOS/Linux. Use only as fallback for deep Windows .NET APIs.</td>
                 </tr>
               </tbody>
@@ -190,26 +190,26 @@ actions:
             <tbody className="divide-y divide-[var(--border)] text-[var(--secondary)]">
               <tr>
                 <td className="py-3 px-3 font-mono text-emerald-400 font-bold">JavaScript / TS</td>
-                <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold text-xs">🥇 推荐首选</span></td>
-                <td className="py-3 px-3"><span className="text-emerald-400 font-medium">🌐 全平台通用</span></td>
+                <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold text-xs">推荐首选</span></td>
+                <td className="py-3 px-3"><span className="text-emerald-400 font-medium">全平台通用</span></td>
                 <td className="py-3 px-3">核心推荐。内嵌 QuickJS，支持调用跨平台本地命令与网络请求。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--accent)] font-bold">URL 模板动作</td>
-                <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-[var(--card-hover)] text-[var(--accent)] font-semibold text-xs">🥇 推荐首选</span></td>
-                <td className="py-3 px-3"><span className="text-[var(--accent)] font-medium">🌐 全平台通用</span></td>
+                <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-[var(--card-hover)] text-[var(--accent)] font-semibold text-xs">推荐首选</span></td>
+                <td className="py-3 px-3"><span className="text-[var(--accent)] font-medium">全平台通用</span></td>
                 <td className="py-3 px-3">适合搜索引擎、在线翻译、网页跳转等纯 Web 场景。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-[var(--secondary)]">按键模拟 (Key Combo)</td>
-                <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-[var(--well)] text-[var(--secondary)] font-semibold text-xs">🥈 次选</span></td>
-                <td className="py-3 px-3"><span className="text-[var(--secondary)]">🌐 平台通用</span></td>
+                <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-[var(--well)] text-[var(--secondary)] font-semibold text-xs">次选</span></td>
+                <td className="py-3 px-3"><span className="text-[var(--secondary)]">平台通用</span></td>
                 <td className="py-3 px-3">模拟标准快捷键动作（如 <code>ctrl c</code>、<code>ctrl v</code>）。</td>
               </tr>
               <tr>
                 <td className="py-3 px-3 font-mono text-amber-400">PowerShell (.ps1)</td>
-                <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 font-semibold text-xs">⚠️ 不推荐</span></td>
-                <td className="py-3 px-3"><span className="text-amber-400 font-medium">🪟 Windows 专属</span></td>
+                <td className="py-3 px-3"><span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 font-semibold text-xs">不推荐</span></td>
+                <td className="py-3 px-3"><span className="text-amber-400 font-medium">Windows 专属</span></td>
                 <td className="py-3 px-3">无法在 macOS/Linux 运行。仅作为 Windows 深度 API 调用的逃生通道。</td>
               </tr>
             </tbody>

@@ -13,7 +13,7 @@ export default function DevGeneratorPage() {
       <div>
         <div className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">Developer Reference / Tool</div>
         <h1 className="text-3xl font-extrabold text-[var(--foreground)] mb-3">
-          {lang === "en" ? "🛠️ Live Extension Generator" : "🛠️ 在线扩展生成器 (Live Tool)"}
+          {lang === "en" ? "Live Extension Generator" : "在线扩展生成器 (Live Tool)"}
         </h1>
         <p className="text-[var(--secondary)]">
           {lang === "en"
